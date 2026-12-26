@@ -299,24 +299,24 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ecommerce-web',
     category: 'frontend',
-    badge: 'LIVE FRONTEND · 2026',
-    stackSummary: 'HTML5 · CSS GRID · VANILLA JS',
+    badge: 'FULL-STACK · 2026',
+    stackSummary: 'NEXT.JS 16 · TYPESCRIPT · FULL-STACK',
     title: 'Beats E-Commerce Storefront',
-    subtitle: 'Responsive Audio Storefront with Vanilla State Management',
+    subtitle: 'Full-Stack Audio Storefront with Cart, Auth & Admin Console',
     description:
-      'Clean responsive storefront built without heavy frameworks to demonstrate semantic HTML, CSS Grid systems, and deterministic cart state dispatching.',
+      'Production-ready Next.js 16 storefront featuring multi-category audio gear, persistent shopping bag, promo discount engine, customer checkout & order tracking, and a role-gated admin inventory console.',
     highlights: [
-      'Adaptive multi-column CSS Grid product showcase',
-      'Interactive cart badge & toast notification state engine',
-      'Self-contained local product renders deployed on GitHub Pages',
+      'Dynamic product catalog with category filtering, search, sorting & finish swatches',
+      'Client authentication (`scrypt` + HMAC session cookies) & live order tracking',
+      'Role-gated `/admin` portal with product CRUD and live order status updates',
     ],
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'GitHub Pages'],
-    liveUrl: 'https://tushar-dewalkar.github.io/Beats-Headphones-Webpage/',
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Admin CRM'],
+    liveUrl: 'https://beats-audio-store.vercel.app',
     caseStudySection: 'ecommerce-study',
     githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
     imageUrl: '/images/beats-headphones.png',
-    imageAlt: 'Beats 3 responsive dark product landing page',
-    displayHost: 'tushar-dewalkar.github.io/Beats-Headphones-Webpage',
+    imageAlt: 'Beats Audio full-stack dark storefront',
+    displayHost: 'beats-audio-store.vercel.app',
   },
 ];
 
@@ -502,18 +502,18 @@ export const SHOPKART_DATA = {
 
 export const ECOMMERCE_DATA = {
   title: 'Beats E-Commerce Storefront',
-  subtitle: 'Responsive Audio Storefront with Vanilla State Architecture',
+  subtitle: 'Full-Stack Audio Storefront with Auth, Checkout & Admin',
   tagline:
-    'A responsive storefront featuring product showcases, dynamic cart drawer management, and clean vanilla JS state updates.',
-  tags: ['HTML5', 'CSS3', 'JavaScript'],
-  liveUrl: 'https://tushar-dewalkar.github.io/Beats-Headphones-Webpage/',
+    'A full-stack Next.js 16 e-commerce flagship with live category filtering, persistent bag, promo codes, customer accounts, order tracking, and admin catalog management.',
+  tags: ['Next.js 16', 'TypeScript', 'Full-Stack'],
+  liveUrl: 'https://beats-audio-store.vercel.app',
   githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
   overview:
-    'Built to demonstrate core web fundamentals without heavy framework overhead — focusing on semantic HTML structure, responsive CSS Grid layouts, and predictable client-side cart state updates.',
+    'Rebuilt from a static landing page into a full-stack storefront with server-backed API routes, HMAC-signed session cookies, atomic stock decrementing during checkout, and a dedicated `/admin` portal.',
   features: [
-    'Responsive multi-column CSS Grid layout across mobile and desktop viewports',
-    'Interactive cart state management with live subtotal calculation',
-    'Clean semantic DOM structure and lightweight asset delivery',
+    'Multi-category product showcase with live search, sorting, color swatches & specs modal',
+    'Persistent bag drawer with promo code evaluation (`BEATS10`, `BOAT15`, `VIP20`)',
+    'Client order history & role-gated `/admin` catalog CRUD + order fulfillment dashboard',
   ],
   cssSnippet: `.product-grid {
   display: grid;

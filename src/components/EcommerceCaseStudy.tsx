@@ -118,7 +118,7 @@ export const EcommerceCaseStudy: React.FC<EcommerceCaseStudyProps> = ({ onNaviga
                 <span />
                 <span />
               </div>
-              <span className="browser-url">tushar-dewalkar.github.io/Beats-Headphones-Webpage</span>
+              <span className="browser-url">beats-audio-store.vercel.app</span>
             </div>
             <img
               src="/images/beats-headphones.png"
