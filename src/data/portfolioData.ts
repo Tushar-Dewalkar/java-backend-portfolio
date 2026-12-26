@@ -293,6 +293,7 @@ export const PROJECTS: ProjectItem[] = [
       'Interactive cart state simulator available in case study',
     ],
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    liveUrl: 'https://tushar-dewalkar.github.io/Beats-Headphones-Webpage/',
     caseStudySection: 'ecommerce-study',
     githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
   },
@@ -484,6 +485,7 @@ export const ECOMMERCE_DATA = {
   tagline:
     'A responsive storefront featuring product showcases, dynamic cart drawer management, and clean vanilla JS state updates.',
   tags: ['HTML5', 'CSS3', 'JavaScript'],
+  liveUrl: 'https://tushar-dewalkar.github.io/Beats-Headphones-Webpage/',
   githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
   overview:
     'Built to demonstrate core web fundamentals without heavy framework overhead — focusing on semantic HTML structure, responsive CSS Grid layouts, and predictable client-side cart state updates.',

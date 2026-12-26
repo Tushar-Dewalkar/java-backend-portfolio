@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ECOMMERCE_DATA } from '../data/portfolioData';
 import { ActiveSection } from '../types';
-import { ArrowLeft, Github, ShoppingBag, Plus, Minus } from 'lucide-react';
+import { ArrowLeft, Github, ExternalLink, ShoppingBag, Plus, Minus } from 'lucide-react';
 
 interface EcommerceCaseStudyProps {
   onNavigate: (section: ActiveSection) => void;
@@ -69,15 +69,26 @@ export const EcommerceCaseStudy: React.FC<EcommerceCaseStudyProps> = ({ onNaviga
               ))}
             </div>
 
-            <a
-              href={ECOMMERCE_DATA.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold luxury-btn-primary"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>GitHub Repository</span>
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={ECOMMERCE_DATA.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold luxury-btn-primary"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Live Demo</span>
+              </a>
+              <a
+                href={ECOMMERCE_DATA.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono luxury-btn-ghost"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub Repository</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
