@@ -1,187 +1,372 @@
-import { DomainContext, ApiEndpoint, CertificationItem, ExperienceItem, SkillCategory } from '../types';
+import {
+  ApiEndpoint,
+  CertificationItem,
+  DomainContext,
+  ExperienceItem,
+  ProjectItem,
+  SkillCategory,
+} from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Tushar Suresh Dewalkar',
-  shortName: 'TSD.',
-  brandName: 'JAVA_ARCH',
-  title: 'Java Developer & Backend Engineer',
-  tagline: 'Building reliable backend systems with Java & Spring Boot.',
-  bioSummary: 'I build REST APIs, backend modules and database-driven applications with Java, Spring Boot, SQL and modern development tools.',
-  mcaHighlight: 'MCA graduate with an 8.8/10 CGPA and hands-on experience developing backend functionality for the ShopKart service booking platform.',
-  email: 'tushardewalkar08102002@gmail.com',
-  location: 'Pune, India',
-  remoteAvailability: 'Remote operations global',
-  cgpa: '8.8/10',
-  degree: 'Master of Computer Applications (MCA)',
+  shortName: 'TSD',
+  brandName: 'TSD · ARCH',
+  title: 'Analyst Trainee at Cognizant · Full-Stack & Backend Engineer',
+  headlineTag: 'FULL-STACK & BACKEND ENGINEER · MCA ’26',
+  tagline:
+    'Engineering reliable web platforms, RESTful backend systems & automated media pipelines.',
+  bioSummary:
+    'Software Engineer (MCA ’26) currently working as an Analyst Trainee in Cognizant’s ADM unit in Pune, with hands-on engineering depth across Java, Spring Boot, TypeScript, Next.js, PostgreSQL, and FFmpeg automation.',
+  mcaHighlight:
+    'Focused on defensive architecture, resilient background queues, and production-grade user experiences.',
+  email: 'dewalkartushar@gmail.com',
+  location: 'Pune, Maharashtra, India',
+  remoteAvailability: 'Pune, India · Open to Software Engineering Roles',
+  degree: 'Master of Computer Applications (MCA ’26)',
   github: 'https://github.com/Tushar-Dewalkar',
-  linkedin: 'https://linkedin.com/in/tushardewalkar',
-  stackoverflow: 'https://stackoverflow.com',
-  twitter: 'https://twitter.com',
+  linkedin: 'https://www.linkedin.com/in/tushar-dewalkar/',
+  featuredApp: 'https://faceless-shorts-studio-rose.vercel.app',
 };
 
 export const FOCUS_AREAS = [
   {
     icon: 'dns',
-    title: 'Backend Development',
-    description: 'Architecting robust server-side logic and core application functionality using Java ecosystems.',
+    title: 'Full-Stack & Backend Systems',
+    description:
+      'Building end-to-end web platforms across Java/Spring Boot and TypeScript/Next.js with clean modular boundaries.',
   },
   {
     icon: 'api',
-    title: 'REST API Development',
-    description: 'Designing and implementing scalable, stateless APIs for seamless client-server communication.',
+    title: 'Resilient Queues & REST APIs',
+    description:
+      'Designing atomic PostgreSQL job queues (SKIP LOCKED), idempotent REST endpoints, and SSRF-safe integrations.',
   },
   {
     icon: 'database',
-    title: 'Database-driven Applications',
-    description: 'Structuring data models and managing persistent storage utilizing JPA/Hibernate and MySQL.',
+    title: 'Relational Persistence',
+    description:
+      'Modeling normalized schemas, transactions, and query optimization with PostgreSQL, MySQL, JPA/Hibernate, and Supabase.',
   },
   {
     icon: 'code_blocks',
-    title: 'OOP Principles',
-    description: 'Applying Object-Oriented Programming to create modular, maintainable, and reusable codebase.',
+    title: 'Automated Media & AI Pipelines',
+    description:
+      'Orchestrating local TTS/STT workers, headless Chrome 2D/3D rendering, and automated FFmpeg loudness & frame QA.',
   },
   {
     icon: 'security',
-    title: 'Authentication & Security',
-    description: 'Implementing secure access controls and data protection mechanisms within applications.',
+    title: 'Defensive Engineering',
+    description:
+      'Applying constant-time auth, RBAC/JWT security, IP filtering, redirect re-validation, and strict input boundaries.',
   },
   {
     icon: 'account_tree',
-    title: 'App Architecture',
-    description: 'Structuring software systems utilizing MVC patterns for clear separation of concerns.',
+    title: 'Cloud Foundations (Azure & AWS)',
+    description:
+      'Actively building foundational cloud deployment, storage, and serverless hosting workflows across Azure, AWS, and Vercel.',
   },
 ];
 
 export const METHODOLOGY_STEPS = [
   {
     step: '01',
-    title: 'Understand',
-    description: 'Analyzing requirements and defining technical scope before writing code.',
+    title: 'Scope & Threat Model',
+    description: 'Map data flow, edge cases, and security boundaries before writing endpoints.',
   },
   {
     step: '02',
-    title: 'Design',
-    description: 'Architecting database schemas and API endpoints mapping to MVC.',
+    title: 'Schema & Contract',
+    description: 'Design relational tables, atomic state transitions, and typed API contracts.',
   },
   {
     step: '03',
-    title: 'Develop',
-    description: 'Implementing logic using Java and Spring Boot with JPA/Hibernate.',
+    title: 'Build & Instrument',
+    description: 'Implement modular services with per-stage telemetry, retries, and clean UI.',
   },
   {
     step: '04',
-    title: 'Test & Refine',
-    description: 'Ensuring API reliability, debugging, and optimizing query performance.',
+    title: 'Gate & Verify',
+    description: 'Validate outputs with automated tests, typechecks, and objective quality gates.',
   },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Java Foundations',
-    description: 'Deep understanding of core JVM mechanics and object-oriented principles.',
-    icon: 'memory',
-    skills: ['OOP Principles', 'Collections Framework', 'Multithreading', 'Concurrency', 'JVM Tuning', 'Exception Handling', 'Streams API'],
+    title: 'Full-Stack & Web Platforms',
+    description: 'Type-safe modern web apps paired with clean interactive UIs and SSR.',
+    icon: 'code_blocks',
+    skills: [
+      'TypeScript',
+      'Next.js 16',
+      'React 19',
+      'JavaScript',
+      'Tailwind CSS',
+      'HTML5 & CSS3',
+      'Node.js',
+    ],
     span: 'col-8',
   },
   {
-    title: 'Languages',
-    icon: 'code_blocks',
-    skills: ['Java 17+', 'SQL', 'Python', 'TypeScript', 'HTML5/CSS3'],
+    title: 'Core Languages',
+    icon: 'memory',
+    skills: ['Java', 'TypeScript', 'SQL', 'Python', 'JavaScript'],
     span: 'col-4',
   },
   {
-    title: 'Backend Architecture',
-    description: 'Designing resilient APIs and microservices.',
+    title: 'Backend, Queues & Data',
+    description: 'REST APIs, relational persistence, and crash-resilient async execution.',
     icon: 'dns',
-    skills: ['Spring Boot', 'RESTful APIs', 'JPA / Hibernate', 'Spring Security', 'MVC Pattern', 'JWT Authentication', 'Microservices'],
+    skills: [
+      'Spring Boot',
+      'Spring MVC',
+      'Hibernate / JPA',
+      'Spring Security & JWT',
+      'PostgreSQL (SKIP LOCKED)',
+      'MySQL',
+      'Supabase Storage',
+      'RESTful APIs',
+    ],
     span: 'col-6',
   },
   {
-    title: 'Databases & Dev Tools',
+    title: 'Cloud, Media & Tooling',
+    description: 'Production deployment, media verification, and cloud fundamentals.',
     icon: 'database',
-    skills: ['MySQL', 'PostgreSQL', 'Redis', 'Git & GitHub', 'Postman', 'Docker', 'Maven', 'Gradle', 'IntelliJ IDEA'],
+    skills: [
+      'FFmpeg & Audio/Video QA',
+      'Vercel',
+      'Git & GitHub',
+      'Microsoft Azure (Foundations)',
+      'AWS (Foundations)',
+      'Maven',
+      'Postman',
+    ],
     span: 'col-6',
   },
 ];
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    id: 'shopkart-intern',
-    role: 'Java Developer Intern',
-    organization: 'ShopKart E-Commerce Platform',
-    period: 'Jan 2026 – Present',
+    id: 'cognizant-adm',
+    role: 'Analyst Trainee',
+    organization: 'Cognizant (ADM Unit)',
+    location: 'Pune, Maharashtra, India · On-site',
+    period: 'Sep 2026 – Present',
     type: 'work',
     points: [
-      'Engineered robust RESTful CRUD APIs to manage core e-commerce functionalities including user profiles, product catalogs, and order processing workflows.',
-      'Implemented comprehensive role-based authentication and authorization mechanisms utilizing Spring Security, ensuring stringent data access controls.',
-      'Architected and optimized complex database schemas using JPA/Hibernate paired with MySQL, improving query performance by 25% across high-traffic endpoints.',
+      'Part of Cognizant’s Application Development & Maintenance (ADM) unit, focused on enterprise application stability, issue analysis, and resolution.',
+      'Driving structured troubleshooting, documentation, and cross-team coordination to maintain reliable production workflows and SLA compliance.',
     ],
-    tags: ['Java', 'Spring Boot', 'Hibernate', 'MySQL', 'REST API'],
+    tags: ['ADM Operations', 'Troubleshooting', 'Production Stability', 'Enterprise Workflows'],
+  },
+  {
+    id: 'cyber-success-intern',
+    role: 'Java Developer Intern',
+    organization: 'Cyber Success — Technology Training',
+    location: 'Pune, Maharashtra, India · On-site',
+    period: 'Jan 2026 – Jun 2026',
+    type: 'work',
+    points: [
+      'Designed and developed backend web modules using Java, Spring Boot, Spring MVC, Hibernate, and relational databases (MySQL / PostgreSQL).',
+      'Built ShopKart, a full-stack e-commerce platform supporting authentication, product catalog, cart workflows, and order management with React.js and REST APIs.',
+      'Practiced Maven builds, OOP design patterns, and clean layered MVC architecture across code reviews.',
+    ],
+    tags: ['Java', 'Spring Boot', 'Spring MVC', 'Hibernate', 'React.js', 'PostgreSQL'],
+  },
+  {
+    id: 'internpe-intern',
+    role: 'Web Development Intern',
+    organization: 'InternPe',
+    location: 'Nagpur · Remote',
+    period: 'Aug 2023 – Sep 2023',
+    type: 'work',
+    points: [
+      'Completed hands-on frontend engineering tasks using HTML5, CSS3, and JavaScript, focusing on responsive layouts and interactive UI components.',
+    ],
+    tags: ['HTML5', 'CSS3', 'JavaScript'],
+  },
+  {
+    id: 'technohacks-intern',
+    role: 'Cybersecurity Intern',
+    organization: 'TechnoHacks EduTech',
+    location: 'India · Remote',
+    period: 'Jul 2023 – Aug 2023',
+    type: 'work',
+    points: [
+      'Completed introductory security labs covering Kali Linux setup, passive reconnaissance (Maltego), and HTTP packet inspection with Wireshark.',
+    ],
+    tags: ['Kali Linux', 'Wireshark', 'Security Fundamentals'],
   },
   {
     id: 'mca-degree',
-    role: 'Master of Computer Applications',
-    organization: 'MIT (Maharashtra Institute of Technology)',
-    period: '2023 – 2025',
+    role: 'Master of Computer Applications (MCA)',
+    organization: 'Maharashtra Institute of Technology (MIT), Aurangabad',
+    location: 'Aurangabad, India',
+    period: 'Sep 2024 – May 2026',
     type: 'education',
-    cgpa: '8.8/10',
-    description: 'Advanced coursework in distributed systems, advanced database management, and enterprise software architecture.',
+    grade: 'Grade A',
+    description:
+      'Postgraduate degree in Computer Applications covering software architecture, cloud computing, database systems, and full-stack development.',
   },
   {
     id: 'bca-degree',
-    role: 'Bachelor of Computer Applications',
-    organization: 'Mathuradas Mohota College of Science',
-    period: '2020 – 2023',
+    role: 'Bachelor of Computer Applications (BCA)',
+    organization: 'Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU)',
+    location: 'Nagpur, India',
+    period: '2021 – 2024',
     type: 'education',
-    description: 'Foundational studies in programming paradigms, data structures, and fundamental web technologies.',
+    grade: 'Grade A',
+    description:
+      'Undergraduate foundation in C, C++, Java, relational databases, and web application development.',
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'faceless-shorts-studio',
+    badge: 'FLAGSHIP · 2026',
+    stackSummary: 'NEXT.JS 16 · POSTGRESQL · FFMPEG QA',
+    title: 'Faceless Shorts Studio',
+    subtitle: 'Autonomous URL-to-Video Engine ($0 API Cost)',
+    description:
+      'End-to-end platform that converts articles, changelogs, docs, or topics into narrated, word-synced 1080×1920 vertical videos with automated FFmpeg quality verification.',
+    highlights: [
+      'Public showcase + client-side URL-to-Script Beat Previewer',
+      'SSRF-guarded URL extractor (DNS IP filtering, redirect checks, timeouts)',
+      'PostgreSQL FOR UPDATE SKIP LOCKED atomic queue, 3× retry & cancel',
+      'Automated FFmpeg QA Gate (LUFS, peak, silence, black/freeze frames + 4×2 sheet)',
+    ],
+    tags: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Supabase', 'Kokoro + Whisper', 'FFmpeg'],
+    featured: true,
+    liveUrl: 'https://faceless-shorts-studio-rose.vercel.app',
+    githubUrl: 'https://github.com/Tushar-Dewalkar/faceless-shorts',
+    imageUrl: '/images/faceless-shorts.png',
+    imageAlt: 'Faceless Shorts Studio live showcase and telemetry dashboard',
+  },
+  {
+    id: 'lumina-crm',
+    badge: 'FEATURED · 2026',
+    stackSummary: 'TYPESCRIPT · GEMINI API · VERCEL',
+    title: 'Lumina CRM',
+    subtitle: 'Smart CRM & AI Proposal Generator for Freelancers',
+    description:
+      'Modern freelance client workspace featuring structured pipeline tracking, client databases, and automated proposal document generation powered by the Gemini API.',
+    highlights: [
+      'Interactive deal pipeline and client record management',
+      'Automated AI-assisted proposal drafting via Gemini API',
+      'Type-safe TypeScript architecture deployed live on Vercel',
+    ],
+    tags: ['TypeScript', 'React', 'Gemini API', 'CRM Pipeline', 'Vercel'],
+    featured: true,
+    liveUrl: 'https://lumina-crm-nine.vercel.app',
+    githubUrl: 'https://github.com/Tushar-Dewalkar/lumina-crm',
+  },
+  {
+    id: 'shopkart',
+    badge: 'BACKEND CASE STUDY · 2026',
+    stackSummary: 'JAVA · SPRING BOOT · REACT · POSTGRESQL',
+    title: 'ShopKart',
+    subtitle: 'Full-Stack E-Commerce & Service Booking Architecture',
+    description:
+      'Layered e-commerce platform enabling product discovery, cart workflows, offer calculation, and order processing with Spring Security and relational persistence.',
+    highlights: [
+      'RESTful Spring Boot controllers & layered service architecture',
+      'JWT-secured authentication & role-based access control',
+      'Relational MySQL / PostgreSQL schema with JPA & Hibernate',
+      'Interactive API simulator & architecture blueprint included below',
+    ],
+    tags: ['Java', 'Spring Boot', 'Hibernate', 'React.js', 'PostgreSQL', 'REST API'],
+    caseStudySection: 'shopkart-study',
+    githubUrl: 'https://github.com/Tushar-Dewalkar',
+  },
+  {
+    id: 'ecommerce-web',
+    badge: 'FRONTEND CASE STUDY',
+    stackSummary: 'HTML5 · CSS GRID · VANILLA JS',
+    title: 'Beats E-Commerce Storefront',
+    subtitle: 'Responsive Audio Storefront with Vanilla State Management',
+    description:
+      'Clean responsive storefront built without heavy frameworks to demonstrate semantic HTML, CSS Grid systems, and deterministic cart state dispatching.',
+    highlights: [
+      'Adaptive multi-column CSS Grid product showcase',
+      'Interactive cart reducer with live total & quantity controls',
+      'Interactive cart state simulator available in case study',
+    ],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    caseStudySection: 'ecommerce-study',
+    githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
   },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: 'cert-java',
-    title: 'Introduction to Java',
-    description: 'Comprehensive foundation in enterprise-grade Java development, emphasizing robust architectural patterns.',
-    tags: ['Core Java', 'OOP', 'JDBC'],
-    status: 'ACTIVE',
-    icon: 'code_blocks',
-    iconColor: '#89ceff',
-    span: 'col-8',
+    id: 'cert-ai-tools',
+    title: 'AI Tools Workshop',
+    issuer: 'Be10x',
+    issued: 'Aug 2026',
+    description:
+      'Practical application of AI productivity, workplace automation, and workflow optimization across engineering tasks.',
+    tags: ['AI Workflows', 'Automation'],
+    status: 'VERIFIED',
+    credentialUrl: 'https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09971679073',
+    icon: 'memory',
+    span: 'col-6',
   },
   {
-    id: 'cert-python',
-    title: 'Basics of Python',
-    description: 'Scripting and automation fundamentals for diverse technical environments.',
-    tags: ['Python Programming', 'Automation'],
-    icon: 'terminal',
-    iconColor: '#d0bcff',
+    id: 'cert-java',
+    title: 'Introduction to Java',
+    issuer: 'Sololearn',
+    issued: 'Nov 2024',
+    description:
+      'Core Java syntax, Object-Oriented Programming (OOP), exception handling, and structured application design.',
+    tags: ['Java', 'OOP'],
+    status: 'VERIFIED',
+    icon: 'code_blocks',
+    span: 'col-6',
+  },
+  {
+    id: 'cert-ts',
+    title: 'Introduction to TypeScript',
+    issuer: 'EC-Council',
+    issued: 'Aug 2023',
+    description:
+      'Static typing, interfaces, generics, and type-safe frontend/backend application patterns.',
+    tags: ['TypeScript', 'Type Safety'],
+    credentialUrl:
+      'https://codered.eccouncil.org/certificate/fb3ab226-7ca8-4771-9dc0-606cbcc38ef5',
+    icon: 'code_blocks',
     span: 'col-4',
   },
   {
-    id: 'cert-ai',
-    title: 'AI Tools Workshop',
-    description: 'Practical application of artificial intelligence to streamline engineering workflows and enhance productivity.',
-    tags: ['AI Workflow Optimization', 'Workplace Automation'],
-    icon: 'memory',
-    iconColor: '#0ea5e9',
-    span: 'col-6',
+    id: 'cert-powerbi',
+    title: '30 Days Power BI Micro Course',
+    issuer: 'SkillCourse',
+    issued: 'Jul 2026',
+    description:
+      'Transforming operational datasets into structured reports and visual dashboards using Power Query.',
+    tags: ['Power BI', 'Data Visualization'],
+    icon: 'bar_chart',
+    span: 'col-4',
   },
   {
-    id: 'cert-powerbi',
-    title: 'Power BI Micro Course',
-    description: 'Transforming complex datasets into actionable visual insights for technical reporting.',
-    tags: ['Data Visualization', 'Power Query', 'Data Analysis'],
-    icon: 'bar_chart',
-    iconColor: '#8B5CF6',
-    span: 'col-6',
+    id: 'cert-ds',
+    title: 'Data Science Foundations',
+    issuer: 'Great Learning',
+    issued: 'Jun 2023',
+    description:
+      'Foundational data management, exploratory analysis, and analytical problem-solving workflows.',
+    tags: ['Data Management', 'Analytics'],
+    credentialUrl: 'https://olympus.mygreatlearning.com/courses/13680/certificate',
+    icon: 'terminal',
+    span: 'col-4',
   },
 ];
 
 export const SHOPKART_DATA = {
   title: 'ShopKart',
-  subtitle: 'Service Booking Platform Architecture',
-  tagline: 'Multi-tenant service booking platform with Spring Boot backend, relational persistence, and role-based access security.',
-  imageHero: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCg0F8qLJQsoTnUjajSqaroxIF3mOGJcHDa0DWGFlNBNm6ZDhTkbEF87DP7U9X_wRHYjJvh6gweG58I-bjPGuXpWNrJ6i-RfeslNstAKc1cUpwdpuJHpjHmWNvG3EDUwI1fJn04N8s1ShURyfSwx8c8qHFhsrk6MDmXoGLCeM6Yy10SLyrW8wYk5KQHz5GeHbS_4pouQLKKdOGEPRGTsm6ApmM2DrMs-317s1dSibeRTC6C0rHx-w7c',
+  subtitle: 'Full-Stack E-Commerce & Service Booking Platform',
+  tagline:
+    'Multi-module commerce and booking system built with Spring Boot, Hibernate/JPA, React.js, and relational database persistence.',
   domainContexts: [
     {
       title: 'User Management',
@@ -195,22 +380,22 @@ export const SHOPKART_DATA = {
     },
     {
       title: 'Category System',
-      description: 'Hierarchical taxonomy for service classification and discovery.',
+      description: 'Hierarchical taxonomy for product and service classification.',
       icon: 'category',
     },
     {
       title: 'Offer Engine',
-      description: 'Dynamic pricing, discount logic, and promotional campaign execution.',
+      description: 'Dynamic pricing, discount rules, and promotional campaign validation.',
       icon: 'local_offer',
     },
     {
       title: 'Cart & Order',
-      description: 'Transactional booking flow, state machine for order lifecycle.',
+      description: 'Transactional checkout flow and lifecycle state transitions.',
       icon: 'shopping_cart',
     },
     {
       title: 'Authentication',
-      description: 'Secure JWT-based session management and token lifecycle.',
+      description: 'Stateless JWT session management and password hashing.',
       icon: 'security',
     },
   ] as DomainContext[],
@@ -218,80 +403,100 @@ export const SHOPKART_DATA = {
     {
       method: 'GET',
       path: '/api/v1/shops',
-      description: 'Retrieve paginated list of active verified service provider shops with filtering.',
-      sampleResponse: JSON.stringify({
-        status: 200,
-        data: [
-          { id: 'shp_101', name: 'AutoCare Express', category: 'Automotive', rating: 4.8, status: 'OPEN' },
-          { id: 'shp_102', name: 'Elite Spa & Wellness', category: 'Personal Care', rating: 4.9, status: 'OPEN' }
-        ]
-      }, null, 2)
+      description: 'Retrieve paginated list of active service provider shops with filtering.',
+      sampleResponse: JSON.stringify(
+        {
+          status: 200,
+          data: [
+            { id: 'shp_101', name: 'AutoCare Express', category: 'Automotive', status: 'OPEN' },
+            { id: 'shp_102', name: 'TechCare Studio', category: 'Electronics', status: 'OPEN' },
+          ],
+        },
+        null,
+        2,
+      ),
     },
     {
       method: 'POST',
       path: '/api/v1/orders/checkout',
-      description: 'Process transactional reservation with slot validation and invoice dispatch.',
-      sampleResponse: JSON.stringify({
-        statusCode: 201,
-        message: 'Order reserved successfully',
-        orderId: 'ORD_2026_8849',
-        totalAmount: 149.00,
-        currency: 'USD',
-        orderStatus: 'CONFIRMED'
-      }, null, 2)
+      description: 'Process transactional order reservation with validation and total calculation.',
+      sampleResponse: JSON.stringify(
+        {
+          statusCode: 201,
+          message: 'Order reserved successfully',
+          orderId: 'ORD_2026_8849',
+          orderStatus: 'CONFIRMED',
+        },
+        null,
+        2,
+      ),
     },
     {
       method: 'GET',
       path: '/api/v1/categories/{id}/services',
-      description: 'Fetch all verified service tiers attached to a specific taxonomy root.',
-      sampleResponse: JSON.stringify({
-        categoryId: 'cat_09',
-        categoryName: 'Electronics Repair',
-        servicesCount: 14,
-        services: [
-          { serviceId: 'srv_301', title: 'Laptop Motherboard Diagnostics', basePrice: 45.00 },
-          { serviceId: 'srv_302', title: 'Audio Headphone Driver Recalibration', basePrice: 30.00 }
-        ]
-      }, null, 2)
+      description: 'Fetch catalog offerings attached to a specific category root.',
+      sampleResponse: JSON.stringify(
+        {
+          categoryId: 'cat_09',
+          categoryName: 'Electronics Repair',
+          services: [
+            { serviceId: 'srv_301', title: 'Diagnostics & Hardware Check', basePrice: 499 },
+            { serviceId: 'srv_302', title: 'Audio Driver Calibration', basePrice: 349 },
+          ],
+        },
+        null,
+        2,
+      ),
     },
   ] as ApiEndpoint[],
   contributions: [
-    'Architected and implemented the core RESTful APIs using Spring Boot, ensuring scalable and maintainable service boundaries.',
-    'Designed the relational database schema in MySQL, optimizing queries for complex search operations across categories and locations.',
-    'Integrated JWT-based authentication to secure endpoints and manage user sessions across the platform.',
-    'Developed the Offer Engine logic, handling dynamic discount applications during the checkout process.'
+    'Implemented RESTful backend modules using Java, Spring Boot, and Spring MVC with clear controller/service/repository boundaries.',
+    'Structured relational tables and JPA/Hibernate mappings across users, products, carts, and orders.',
+    'Integrated authentication workflows and React.js storefront views for end-to-end order placement.',
   ],
   architectureLayers: [
-    { name: 'Client / Frontend', desc: 'Mobile App, Responsive Web, Desktop Clients with unified JSON contract' },
-    { name: 'REST API Layer', desc: 'API Gateway & Reverse Proxy, SSL Termination & Load Balancer' },
-    { name: 'Controller Layer', desc: 'UserController, ProductController, OrderController, PaymentController' },
-    { name: 'Service / Business Logic', desc: 'UserService, ProductService, OrderService, PaymentService, OfferEngine' },
-    { name: 'Repository Layer', desc: 'UserRepository, ProductRepository, OrderRepository (Spring Data JPA)' },
-    { name: 'JPA / Hibernate', desc: 'Object-Relational Mapping with connection pooling and 2nd-level caching' },
-    { name: 'MySQL Database', desc: 'Primary Master DB with Read Replicas for scalable high-throughput queries' }
-  ]
+    {
+      name: 'Client / React Storefront',
+      desc: 'Responsive storefront views consuming typed JSON REST endpoints',
+    },
+    {
+      name: 'Controller Layer',
+      desc: 'UserController, ProductController, CartController, OrderController',
+    },
+    {
+      name: 'Service / Business Logic',
+      desc: 'UserService, CatalogService, OrderService, OfferEngine',
+    },
+    {
+      name: 'Repository & JPA / Hibernate',
+      desc: 'Spring Data JPA repositories managing object-relational persistence',
+    },
+    {
+      name: 'MySQL / PostgreSQL Database',
+      desc: 'Normalized relational schema with foreign-key constraints and indexes',
+    },
+  ],
 };
 
 export const ECOMMERCE_DATA = {
-  title: 'E-Commerce Web Application',
-  subtitle: 'A responsive e-commerce platform with vanilla architecture',
-  tagline: 'A responsive e-commerce website with product listings, cart and checkout functionality. Designed with a modern aesthetic to showcase seamless user interactions and robust frontend architecture.',
+  title: 'Beats E-Commerce Storefront',
+  subtitle: 'Responsive Audio Storefront with Vanilla State Architecture',
+  tagline:
+    'A responsive storefront featuring product showcases, dynamic cart drawer management, and clean vanilla JS state updates.',
   tags: ['HTML5', 'CSS3', 'JavaScript'],
-  githubUrl: 'https://github.com/Tushar-Dewalkar/Beats_Headphones_Webpage',
-  heroImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCFL_vY7nnzz00M0hujYnlrwpReakiwJqiNuRw1kpJnHzS90kkiYRdbS5tWRmMdxwu1jwe5mGVnErvmPsXaIkzHFcysGjDv3lB6Wi74_Eqng2jazPHz_Gdyfo4PQUpE8KC0MQZYX5s4R5P2x1BnkbDrWGXoGPCGv7Ylfqxg0KvlqfYyU82ZamwzGWFPFr65QAraLhI7EJPSx2XlM86Vb6PDbXUaoyIM572fzCldJ7ji3DFZDh5FGmJV',
-  overview: 'This project served as a comprehensive exercise in building a robust, interactive frontend for an e-commerce platform. The primary goal was to construct a fluid, engaging user experience without relying on heavy frameworks, demonstrating a deep understanding of core web technologies. The architecture prioritizes performance, accessibility, and a seamless transition between product discovery and the checkout flow.',
+  githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
+  overview:
+    'Built to demonstrate core web fundamentals without heavy framework overhead — focusing on semantic HTML structure, responsive CSS Grid layouts, and predictable client-side cart state updates.',
   features: [
-    'Responsive Product Grid with adaptive multi-column layouts',
-    'Interactive Cart drawer with real-time total and quantity management',
-    'Smooth modal transitions and product quick-view previewing',
-    'Optimized asset loading and clean semantic HTML DOM tree',
-    'Vanilla state dispatching separating logic from UI rendering'
+    'Responsive multi-column CSS Grid layout across mobile and desktop viewports',
+    'Interactive cart state management with live subtotal calculation',
+    'Clean semantic DOM structure and lightweight asset delivery',
   ],
   cssSnippet: `.product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-gutter);
-  padding: var(--spacing-section);
+  gap: 1.5rem;
+  padding: 2rem 0;
 }`,
   jsSnippet: `const updateCart = (productId, quantity) => {
   const item = cart.find(i => i.id === productId);
@@ -304,5 +509,5 @@ export const ECOMMERCE_DATA = {
     cart.push({ id: productId, quantity });
   }
   renderCartUI();
-};`
+};`,
 };

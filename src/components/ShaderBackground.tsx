@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { getMetaContent, getResolvedTheme } from '../lib/theme';
 
 export const ShaderBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -10,7 +11,8 @@ export const ShaderBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    let animationFrameId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -28,48 +30,49 @@ export const ShaderBackground: React.FC = () => {
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      if (reduceMotion) drawFrame();
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('resize', handleResize);
 
-    // Particle nodes for grid
-    const cols = 24;
-    const rows = 16;
+    const cols = 20;
+    const rows = 14;
     let time = 0;
 
-    const render = () => {
-      time += 0.015;
-      // Smooth mouse follow
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
+    function drawFrame() {
+      if (!ctx) return;
+      const isDark = getResolvedTheme(getMetaContent()) === 'dark';
 
-      ctx.fillStyle = '#0A0A0B';
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-      // Subtle radial gradient centered on mouse
-      const radialGradient = ctx.createRadialGradient(
+      // Subtle luxury radial warmth near pointer
+      const radial = ctx.createRadialGradient(
         mouseX,
         mouseY,
-        20,
+        24,
         mouseX,
         mouseY,
-        Math.max(width, height) * 0.6
+        Math.max(width, height) * 0.55,
       );
-      radialGradient.addColorStop(0, 'rgba(14, 165, 233, 0.08)');
-      radialGradient.addColorStop(0.5, 'rgba(139, 92, 246, 0.03)');
-      radialGradient.addColorStop(1, 'rgba(10, 10, 11, 0)');
-      ctx.fillStyle = radialGradient;
+      if (isDark) {
+        radial.addColorStop(0, 'rgba(226, 190, 103, 0.07)');
+        radial.addColorStop(0.45, 'rgba(59, 91, 157, 0.04)');
+        radial.addColorStop(1, 'rgba(9, 11, 16, 0)');
+      } else {
+        radial.addColorStop(0, 'rgba(184, 134, 45, 0.07)');
+        radial.addColorStop(0.5, 'rgba(24, 41, 77, 0.03)');
+        radial.addColorStop(1, 'rgba(251, 249, 244, 0)');
+      }
+      ctx.fillStyle = radial;
       ctx.fillRect(0, 0, width, height);
 
-      // Draw subtle grid lines
       const stepX = width / cols;
       const stepY = height / rows;
 
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.25)';
+      ctx.strokeStyle = isDark ? 'rgba(226, 190, 103, 0.045)' : 'rgba(143, 99, 20, 0.055)';
 
-      // Vertical lines
       for (let i = 0; i <= cols; i++) {
         const x = i * stepX;
         ctx.beginPath();
@@ -78,7 +81,6 @@ export const ShaderBackground: React.FC = () => {
         ctx.stroke();
       }
 
-      // Horizontal lines
       for (let j = 0; j <= rows; j++) {
         const y = j * stepY;
         ctx.beginPath();
@@ -87,50 +89,63 @@ export const ShaderBackground: React.FC = () => {
         ctx.stroke();
       }
 
-      // Draw intersections with subtle animated glow near cursor or periodic pulse
       for (let i = 0; i <= cols; i++) {
         for (let j = 0; j <= rows; j++) {
           const x = i * stepX;
           const y = j * stepY;
           const dist = Math.hypot(x - mouseX, y - mouseY);
-          const maxDist = 260;
+          const maxDist = 230;
 
-          if (dist < maxDist) {
-            const intensity = (1 - dist / maxDist) * 0.8;
-            ctx.fillStyle = `rgba(14, 165, 233, ${intensity})`;
+          if (dist < maxDist && !reduceMotion) {
+            const intensity = (1 - dist / maxDist) * (isDark ? 0.5 : 0.42);
+            ctx.fillStyle = isDark
+              ? `rgba(226, 190, 103, ${intensity})`
+              : `rgba(143, 99, 20, ${intensity})`;
             ctx.beginPath();
-            ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
             ctx.fill();
-
-            // Connecting laser line to mouse if very close
-            if (dist < 140) {
-              ctx.strokeStyle = `rgba(14, 165, 233, ${(1 - dist / 140) * 0.25})`;
+          } else if ((i + j) % 7 === 0) {
+            const wave = reduceMotion ? 0.85 : Math.sin(time + i * 0.45 + j * 0.3);
+            if (wave > 0.72) {
+              ctx.fillStyle = isDark
+                ? `rgba(147, 180, 255, ${(wave - 0.72) * 0.35})`
+                : `rgba(24, 41, 77, ${(wave - 0.72) * 0.25})`;
               ctx.beginPath();
-              ctx.moveTo(x, y);
-              ctx.lineTo(mouseX, mouseY);
-              ctx.stroke();
-            }
-          } else if ((i + j) % 6 === 0) {
-            const wave = Math.sin(time + i * 0.5 + j * 0.3);
-            if (wave > 0.7) {
-              ctx.fillStyle = `rgba(139, 92, 246, ${(wave - 0.7) * 0.4})`;
-              ctx.beginPath();
-              ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+              ctx.arc(x, y, 1.5, 0, Math.PI * 2);
               ctx.fill();
             }
           }
         }
       }
+    }
 
-      animationFrameId = requestAnimationFrame(render);
+    const render = () => {
+      time += 0.012;
+      mouseX += (targetMouseX - mouseX) * 0.05;
+      mouseY += (targetMouseY - mouseY) * 0.05;
+      drawFrame();
+      if (!reduceMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
 
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const observer = meta
+      ? new MutationObserver(() => {
+          if (reduceMotion) drawFrame();
+        })
+      : null;
+    if (meta && observer) {
+      observer.observe(meta, { attributes: true, attributeFilter: ['content'] });
+    }
+
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(animationFrameId);
+      observer?.disconnect();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
@@ -139,6 +154,7 @@ export const ShaderBackground: React.FC = () => {
       ref={canvasRef}
       id="hero-shader-canvas"
       className="fixed inset-0 pointer-events-none z-0"
+      aria-hidden="true"
     />
   );
 };

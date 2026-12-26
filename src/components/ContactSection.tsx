@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Mail, MapPin, Send, CheckCircle2, Copy, Github, Linkedin, Terminal, Sparkles, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Copy, Github, Linkedin } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -9,7 +9,6 @@ export const ContactSection: React.FC = () => {
     subject: '',
     message: '',
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -17,13 +16,17 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 6000);
-    }, 900);
+    const mailSubject = encodeURIComponent(
+      formData.subject || `Portfolio Inquiry from ${formData.name}`,
+    );
+    const mailBody = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    );
+    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${mailSubject}&body=${mailBody}`;
+
+    setSubmitted(true);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setTimeout(() => setSubmitted(false), 6000);
   };
 
   const copyEmail = () => {
@@ -33,181 +36,191 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative z-10 py-16 border-t border-[#1E293B]">
+    <section id="contact" className="relative z-10 py-16 border-t border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#89ceff] tracking-wider uppercase">
-              06. CONTACT_GATEWAY
-            </span>
-            <span className="text-xs text-slate-500 font-mono hidden sm:inline">// Direct Message Transmission</span>
-          </div>
-          <div className="h-px bg-[#1E293B] flex-1"></div>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
+            06 · Contact &amp; Inquiries
+          </span>
+          <div className="luxury-gold-rule flex-1" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Form */}
-          <div className="lg:col-span-7 card-surface rounded-xl p-6 sm:p-8 border border-[#1E293B] space-y-6">
+          {/* Contact Form */}
+          <div className="lg:col-span-7 luxury-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-white tracking-tight">
-                Let's build something reliable.
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+                Let’s build something reliable.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 font-sans">
-                Interested in working together or discussing backend architecture? Drop me a message below.
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                Open to software engineering discussions, full-stack/backend roles, and technical
+                collaborations.
               </p>
             </div>
 
             {submitted ? (
-              <div className="p-6 rounded-lg bg-emerald-950/40 border border-emerald-800/60 space-y-3 animate-fadeIn">
-                <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-semibold">
+              <div className="p-5 rounded-xl luxury-recessed space-y-2">
+                <div className="flex items-center gap-2 text-[var(--status-emerald)] font-mono text-xs font-semibold">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>TRANSMISSION_CONFIRMED // HTTP 201 CREATED</span>
+                  <span>Opening your email client to send directly to {PERSONAL_INFO.email}</span>
                 </div>
-                <p className="text-xs text-slate-300 font-mono">
-                  Thank you for reaching out! Your message packet has been routed to {PERSONAL_INFO.email}. I will respond shortly.
+                <p className="text-xs text-[var(--text-secondary)]">
+                  If your mail client didn’t open, you can copy my address directly on the right.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
-                {/* Name & Email Row */}
+              <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                      IDENTIFIER <span className="text-[#0EA5E9]">*</span>
+                    <label
+                      htmlFor="contact-form-name"
+                      className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider block"
+                    >
+                      Your Name <span className="text-[var(--accent-gold)]">*</span>
                     </label>
                     <input
                       type="text"
                       required
                       value={formData.name}
-                      onChange={e => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Sarah Connor / Acme Corp"
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Ananya Sharma / Acme"
                       id="contact-form-name"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#0A0A0B] border border-[#1E293B] focus:border-[#0EA5E9] focus:outline-none text-white placeholder:text-slate-600 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl luxury-recessed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                      REPLY_ADDRESS <span className="text-[#0EA5E9]">*</span>
+                    <label
+                      htmlFor="contact-form-email"
+                      className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider block"
+                    >
+                      Reply Email <span className="text-[var(--accent-gold)]">*</span>
                     </label>
                     <input
                       type="email"
                       required
                       value={formData.email}
-                      onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. sarah@example.com"
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="e.g. you@company.com"
                       id="contact-form-email"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#0A0A0B] border border-[#1E293B] focus:border-[#0EA5E9] focus:outline-none text-white placeholder:text-slate-600 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl luxury-recessed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)]"
                     />
                   </div>
                 </div>
 
-                {/* Subject */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                    PACKET_HEADER (Subject)
+                  <label
+                    htmlFor="contact-form-subject"
+                    className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider block"
+                  >
+                    Subject
                   </label>
                   <input
                     type="text"
                     value={formData.subject}
-                    onChange={e => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Backend Engineering Role / Consulting Project"
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="e.g. Full-Stack / Backend Role or Project Collaboration"
                     id="contact-form-subject"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0A0A0B] border border-[#1E293B] focus:border-[#0EA5E9] focus:outline-none text-white placeholder:text-slate-600 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl luxury-recessed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)]"
                   />
                 </div>
 
-                {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                    PAYLOAD (Message) <span className="text-[#0EA5E9]">*</span>
+                  <label
+                    htmlFor="contact-form-message"
+                    className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider block"
+                  >
+                    Message <span className="text-[var(--accent-gold)]">*</span>
                   </label>
                   <textarea
                     required
                     rows={4}
                     value={formData.message}
-                    onChange={e => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Describe technical requirements, role specifications, or project details..."
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Share role details, architecture topic, or project inquiry..."
                     id="contact-form-message"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0A0A0B] border border-[#1E293B] focus:border-[#0EA5E9] focus:outline-none text-white placeholder:text-slate-600 transition-colors resize-none"
-                  ></textarea>
+                    className="w-full px-3.5 py-2.5 rounded-xl luxury-recessed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)] resize-none"
+                  />
                 </div>
 
-                {/* Submit Row */}
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    GATEWAY_READY // AWAITING_INPUT
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-emerald)]" />
+                    Direct mail handoff · Zero third-party trackers
                   </span>
 
                   <button
                     type="submit"
                     id="contact-submit-btn"
-                    disabled={isSubmitting}
-                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-xs font-mono font-semibold text-white bg-[#0EA5E9] hover:bg-[#0284c7] border border-[#38bdf8]/40 shadow-sm transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold luxury-btn-primary"
                   >
-                    <Send className={`w-3.5 h-3.5 ${isSubmitting ? 'animate-bounce' : ''}`} />
-                    <span>{isSubmitting ? 'Transmitting...' : 'Transmit Message'}</span>
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Compose Email</span>
                   </button>
                 </div>
               </form>
             )}
           </div>
 
-          {/* Right Network Details */}
+          {/* Right Direct Channels */}
           <div className="lg:col-span-5 space-y-4">
-            {/* Email Card */}
-            <div className="card-surface rounded-xl p-5 border border-[#1E293B] space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#89ceff] uppercase tracking-wider">
-                <Mail className="w-4 h-4 text-[#0EA5E9]" />
-                <span>Direct Mail Protocol</span>
+            <div className="luxury-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider">
+                <Mail className="w-4 h-4" />
+                <span>Direct Email</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#0A0A0B] border border-[#1E293B] flex items-center justify-between gap-2 font-mono text-xs">
-                <span className="text-white truncate">{PERSONAL_INFO.email}</span>
+              <div className="p-3 rounded-xl luxury-recessed flex items-center justify-between gap-2 font-mono text-xs">
+                <span className="text-[var(--text-primary)] truncate">{PERSONAL_INFO.email}</span>
                 <button
+                  type="button"
                   onClick={copyEmail}
                   id="copy-email-btn"
-                  className="p-1.5 text-slate-400 hover:text-white rounded bg-slate-800/80 hover:bg-slate-700 transition-colors shrink-0"
+                  className="p-1.5 rounded-lg luxury-btn-ghost shrink-0"
                   title="Copy email address"
                 >
-                  {copiedEmail ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedEmail ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--status-emerald)]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                 </button>
               </div>
             </div>
 
-            {/* Location Card */}
-            <div className="card-surface rounded-xl p-5 border border-[#1E293B] space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#89ceff] uppercase tracking-wider">
-                <MapPin className="w-4 h-4 text-purple-400" />
-                <span>Base of Operations</span>
+            <div className="luxury-card rounded-2xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider">
+                <MapPin className="w-4 h-4" />
+                <span>Location</span>
               </div>
-              <p className="text-sm font-semibold text-white">{PERSONAL_INFO.location}</p>
-              <p className="text-xs text-slate-400 font-sans">{PERSONAL_INFO.remoteAvailability}</p>
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
+                {PERSONAL_INFO.location}
+              </p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                {PERSONAL_INFO.remoteAvailability}
+              </p>
             </div>
 
-            {/* Social Grid */}
-            <div className="card-surface rounded-xl p-5 border border-[#1E293B] space-y-3">
-              <div className="text-xs font-mono text-[#89ceff] uppercase tracking-wider">
-                Network Profiles
+            <div className="luxury-card rounded-2xl p-5 space-y-3">
+              <div className="text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider">
+                Profiles
               </div>
-              <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+              <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
                 <a
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-[#0A0A0B] border border-[#1E293B] hover:border-[#0EA5E9] flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-3 rounded-xl luxury-btn-ghost flex items-center gap-2"
                 >
-                  <Github className="w-4 h-4 text-[#0EA5E9]" />
+                  <Github className="w-4 h-4 text-[var(--accent-gold)]" />
                   <span>GitHub</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-[#0A0A0B] border border-[#1E293B] hover:border-[#0EA5E9] flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-3 rounded-xl luxury-btn-ghost flex items-center gap-2"
                 >
-                  <Linkedin className="w-4 h-4 text-[#0EA5E9]" />
+                  <Linkedin className="w-4 h-4 text-[var(--accent-royal)]" />
                   <span>LinkedIn</span>
                 </a>
               </div>

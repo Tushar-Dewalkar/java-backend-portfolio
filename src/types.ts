@@ -1,14 +1,28 @@
-export type ActiveSection = 'home' | 'about' | 'skills' | 'experience' | 'projects' | 'certifications' | 'contact' | 'shopkart-study' | 'ecommerce-study' | '404';
+export type ActiveSection =
+  | 'home'
+  | 'about'
+  | 'skills'
+  | 'experience'
+  | 'projects'
+  | 'certifications'
+  | 'contact'
+  | 'shopkart-study'
+  | 'ecommerce-study'
+  | '404';
 
 export interface ProjectItem {
   id: string;
+  badge: string;
+  stackSummary: string;
   title: string;
   subtitle: string;
   description: string;
+  highlights: string[];
   tags: string[];
   featured?: boolean;
   githubUrl?: string;
   liveUrl?: string;
+  caseStudySection?: 'shopkart-study' | 'ecommerce-study';
   imageUrl?: string;
   imageAlt?: string;
 }
@@ -29,11 +43,13 @@ export interface ApiEndpoint {
 export interface CertificationItem {
   id: string;
   title: string;
+  issuer: string;
+  issued: string;
   description: string;
   tags: string[];
   status?: string;
+  credentialUrl?: string;
   icon: string;
-  iconColor?: string;
   span: 'col-8' | 'col-4' | 'col-6';
 }
 
@@ -41,9 +57,10 @@ export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
+  location: string;
   period: string;
   type: 'work' | 'education';
-  cgpa?: string;
+  grade?: string;
   points?: string[];
   description?: string;
   tags?: string[];

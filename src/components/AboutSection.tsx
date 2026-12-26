@@ -1,112 +1,115 @@
 import React from 'react';
 import { PERSONAL_INFO, FOCUS_AREAS, METHODOLOGY_STEPS } from '../data/portfolioData';
-import { Server, Cpu, Database, Code, Shield, Network, MapPin, Compass, CheckCircle2, Terminal } from 'lucide-react';
+import { Server, Cpu, Database, Code, Shield, Network, MapPin } from 'lucide-react';
 
-interface AboutSectionProps {
-  onOpenResume: () => void;
-}
-
-export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
+export const AboutSection: React.FC = () => {
   const getFocusIcon = (iconName: string) => {
+    const cls = 'w-5 h-5 text-[var(--accent-gold)]';
     switch (iconName) {
       case 'dns':
-        return <Server className="w-5 h-5 text-[#0EA5E9]" />;
+        return <Server className={cls} />;
       case 'api':
-        return <Network className="w-5 h-5 text-[#89ceff]" />;
+        return <Network className={cls} />;
       case 'database':
-        return <Database className="w-5 h-5 text-purple-400" />;
+        return <Database className={cls} />;
       case 'code_blocks':
-        return <Code className="w-5 h-5 text-amber-400" />;
+        return <Code className={cls} />;
       case 'security':
-        return <Shield className="w-5 h-5 text-emerald-400" />;
+        return <Shield className={cls} />;
       case 'account_tree':
-        return <Cpu className="w-5 h-5 text-sky-400" />;
+        return <Cpu className={cls} />;
       default:
-        return <Server className="w-5 h-5 text-[#0EA5E9]" />;
+        return <Server className={cls} />;
     }
   };
 
   return (
-    <section id="about" className="relative z-10 py-16 border-t border-[#1E293B]">
+    <section id="about" className="relative z-10 py-16 border-t border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section 01: About Me */}
+        {/* Section 01: Executive Profile */}
         <div className="space-y-6">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#89ceff] tracking-wider uppercase">
-              01. ABOUT_ME
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
+              01 · Executive Overview
             </span>
-            <div className="h-px bg-[#1E293B] flex-1"></div>
+            <div className="luxury-gold-rule flex-1" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
               <p>
-                I am a dedicated <strong className="text-white font-semibold">Java Developer and Backend Engineer</strong> with an emphasis on building clean, testable, and robust enterprise applications. My work revolves around creating high-performance REST APIs, database schemas, and microservice architectures with <strong className="text-[#0EA5E9] font-medium">Spring Boot, Hibernate, and MySQL</strong>.
+                I am an <strong className="text-[var(--text-primary)] font-semibold">Analyst Trainee at Cognizant</strong> (ADM unit, Pune) and a{' '}
+                <strong className="text-[var(--text-primary)] font-semibold">Master of Computer Applications (MCA ’26)</strong> graduate from MIT Aurangabad. In my day-to-day enterprise role I focus on application stability, issue analysis, and production reliability.
               </p>
               <p>
-                Having recently completed my <strong className="text-white">Master of Computer Applications (MCA)</strong> at MIT with a <strong className="text-emerald-400 font-mono">8.8/10 CGPA</strong>, I have cultivated strong fundamentals in Object-Oriented Programming (OOP), database normalization, data structures, and the software development lifecycle.
+                Across hands-on engineering work, I build full-stack web applications and backend systems using{' '}
+                <strong className="text-[var(--accent-royal)] font-semibold">Java, Spring Boot, TypeScript, Next.js, and PostgreSQL</strong> — including{' '}
+                <strong className="text-[var(--text-primary)]">Faceless Shorts Studio</strong> (an end-to-end URL-to-video platform with atomic <code className="text-xs px-1.5 py-0.5 rounded luxury-recessed">SKIP LOCKED</code> queues and automated FFmpeg QA),{' '}
+                <strong className="text-[var(--text-primary)]">Lumina CRM</strong>, and{' '}
+                <strong className="text-[var(--text-primary)]">ShopKart</strong>.
               </p>
               <p>
-                During my Java Developer Internship with the <strong className="text-white">ShopKart</strong> platform, I spearheaded backend service modules, implemented secure JWT token authentication with Spring Security, and reduced relational query overheads by 25%.
+                I am also actively strengthening my cloud foundations across{' '}
+                <strong className="text-[var(--text-primary)]">Microsoft Azure and AWS</strong> alongside modern serverless deployment workflows.
               </p>
             </div>
 
-            {/* Location & Meta Card */}
-            <div className="lg:col-span-4 card-surface rounded-xl p-5 border border-[#1E293B] space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#89ceff] uppercase tracking-wider pb-2 border-b border-[#1E293B]">
-                <MapPin className="w-3.5 h-3.5 text-[#0EA5E9]" />
-                <span>Station Coordinates</span>
+            {/* Profile Dossier Card */}
+            <div className="lg:col-span-4 luxury-card rounded-2xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider pb-2.5 border-b border-[var(--border-subtle)]">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Dossier Summary</span>
               </div>
-              <div className="space-y-2 text-xs font-mono">
-                <div className="flex justify-between py-1 border-b border-slate-900">
-                  <span className="text-slate-500">Location:</span>
-                  <span className="text-white font-medium">{PERSONAL_INFO.location}</span>
+              <div className="space-y-2.5 text-xs">
+                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="text-[var(--text-muted)] font-mono">Role</span>
+                  <span className="text-[var(--text-primary)] font-semibold text-right">
+                    Analyst Trainee · Cognizant
+                  </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-900">
-                  <span className="text-slate-500">Degree:</span>
-                  <span className="text-white">MCA (MIT)</span>
+                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="text-[var(--text-muted)] font-mono">Education</span>
+                  <span className="text-[var(--text-primary)] font-medium text-right">
+                    MCA ’26 · MIT Aurangabad
+                  </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-900">
-                  <span className="text-slate-500">CGPA:</span>
-                  <span className="text-emerald-400 font-bold">{PERSONAL_INFO.cgpa}</span>
+                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="text-[var(--text-muted)] font-mono">Base</span>
+                  <span className="text-[var(--text-primary)] font-medium text-right">
+                    {PERSONAL_INFO.location}
+                  </span>
                 </div>
-                <div className="flex justify-between py-1">
-                  <span className="text-slate-500">Availability:</span>
-                  <span className="text-cyan-300">Open to Full-Time Roles</span>
+                <div className="flex justify-between gap-3 py-1">
+                  <span className="text-[var(--text-muted)] font-mono">Cloud Track</span>
+                  <span className="text-[var(--status-emerald)] font-semibold text-right">
+                    Azure &amp; AWS (Learning)
+                  </span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Section 02: Core Focus Bento */}
+        {/* Core Focus Grid */}
         <div className="space-y-6">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-[#89ceff] tracking-wider uppercase">
-                02. CORE_FOCUS
-              </span>
-              <span className="text-xs text-slate-500 font-mono hidden sm:inline">// What I Focus On</span>
-            </div>
-            <div className="h-px bg-[#1E293B] flex-1"></div>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
+              Core Engineering Pillars
+            </span>
+            <div className="luxury-gold-rule flex-1" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {FOCUS_AREAS.map((item, idx) => (
-              <div
-                key={idx}
-                className="card-surface rounded-xl p-5 border border-[#1E293B] space-y-3 group hover:border-[#0EA5E9]/60 transition-all"
-              >
+              <div key={idx} className="luxury-card rounded-2xl p-6 space-y-3 group">
                 <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-lg bg-[#0A0A0B] border border-[#1E293B] group-hover:border-[#0EA5E9]/40 transition-colors">
-                    {getFocusIcon(item.icon)}
-                  </div>
-                  <span className="font-mono text-[10px] text-slate-600">MOD_0{idx + 1}</span>
+                  <div className="p-2.5 rounded-xl luxury-recessed">{getFocusIcon(item.icon)}</div>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">0{idx + 1}</span>
                 </div>
-                <h3 className="text-sm font-semibold text-white tracking-tight group-hover:text-[#89ceff] transition-colors">
+                <h3 className="text-base font-semibold text-[var(--text-primary)] tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -114,31 +117,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           </div>
         </div>
 
-        {/* Section 03: Methodology */}
+        {/* Methodology */}
         <div className="space-y-6">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-[#89ceff] tracking-wider uppercase">
-                03. METHODOLOGY
-              </span>
-              <span className="text-xs text-slate-500 font-mono hidden sm:inline">// How I Build</span>
-            </div>
-            <div className="h-px bg-[#1E293B] flex-1"></div>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
+              Engineering Approach
+            </span>
+            <div className="luxury-gold-rule flex-1" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {METHODOLOGY_STEPS.map((step) => (
-              <div
-                key={step.step}
-                className="p-5 rounded-xl bg-[#111113] border border-[#1E293B] space-y-2 relative overflow-hidden"
-              >
-                <div className="font-mono text-2xl font-black text-slate-700/60 select-none">
+              <div key={step.step} className="luxury-card rounded-2xl p-5 space-y-2">
+                <div className="font-display text-3xl font-bold text-[var(--accent-gold)] select-none">
                   {step.step}
                 </div>
-                <h4 className="text-sm font-semibold text-white tracking-tight">
-                  {step.title}
-                </h4>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
+                <h4 className="text-sm font-semibold text-[var(--text-primary)]">{step.title}</h4>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {step.description}
                 </p>
               </div>

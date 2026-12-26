@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ActiveSection } from '../types';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Terminal, FileText, Menu, X, Code, ExternalLink, Cpu } from 'lucide-react';
+import { toggleTheme } from '../lib/theme';
+import { Terminal, FileText, Menu, X, Sun, Moon } from 'lucide-react';
 
 interface HeaderProps {
   activeSection: ActiveSection;
@@ -14,26 +15,24 @@ export const Header: React.FC<HeaderProps> = ({
   activeSection,
   onNavigate,
   onOpenResume,
-  onOpenTerminal
+  onOpenTerminal,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems: { id: ActiveSection; label: string; number: string }[] = [
-    { id: 'about', label: 'ABOUT', number: '01' },
-    { id: 'skills', label: 'SKILLS', number: '02' },
-    { id: 'experience', label: 'EXPERIENCE', number: '03' },
-    { id: 'projects', label: 'PROJECTS', number: '04' },
-    { id: 'certifications', label: 'CERTIFICATIONS', number: '05' },
-    { id: 'contact', label: 'CONTACT', number: '06' },
+    { id: 'about', label: 'About', number: '01' },
+    { id: 'skills', label: 'Skills', number: '02' },
+    { id: 'experience', label: 'Experience', number: '03' },
+    { id: 'projects', label: 'Projects', number: '04' },
+    { id: 'certifications', label: 'Credentials', number: '05' },
+    { id: 'contact', label: 'Contact', number: '06' },
   ];
 
   const handleItemClick = (id: ActiveSection) => {
@@ -42,47 +41,52 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-      scrolled 
-        ? 'bg-[#0A0A0B]/90 backdrop-blur-md border-b border-[#1E293B] shadow-lg' 
-        : 'bg-[#0A0A0B]/60 backdrop-blur-sm border-b border-[#1E293B]/50'
-    }`}>
+    <header
+      className={`sticky top-0 z-40 w-full transition-shadow duration-200 luxury-header ${
+        scrolled ? 'shadow-md' : ''
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo */}
-        <div 
+        {/* Royal Crest Brand */}
+        <button
+          type="button"
           onClick={() => handleItemClick('home')}
-          className="flex items-center gap-3 cursor-pointer group select-none"
+          className="flex items-center gap-3 cursor-pointer group text-left"
           id="nav-brand-logo"
         >
-          <div className="flex items-center justify-center w-8 h-8 rounded bg-[#111113] border border-[#1E293B] group-hover:border-[#0EA5E9] transition-colors">
-            <span className="font-mono text-sm font-bold text-[#89ceff] tracking-tighter">
+          <div className="flex items-center justify-center w-9 h-9 rounded-lg luxury-card group-hover:border-[var(--accent-gold)]">
+            <span className="font-display text-base font-bold text-[var(--accent-gold)] tracking-tight">
               {PERSONAL_INFO.shortName}
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs tracking-wider text-slate-300 font-semibold uppercase group-hover:text-white transition-colors">
+            <span className="font-mono text-xs tracking-[0.18em] text-[var(--text-primary)] font-semibold uppercase">
               {PERSONAL_INFO.brandName}
             </span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span
+              className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--status-emerald)]"
+              aria-hidden="true"
+            />
           </div>
-        </div>
+        </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleItemClick(item.id)}
                 id={`nav-link-${item.id}`}
-                className={`px-3 py-1.5 rounded text-xs font-mono tracking-wide transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors flex items-center gap-1.5 ${
                   isActive
-                    ? 'text-[#89ceff] bg-[#1E293B]/80 border border-[#0EA5E9]/40 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-[#1E293B]/40'
+                    ? 'bg-[var(--accent-gold-soft)] text-[var(--accent-gold)] border border-[var(--accent-gold)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)]'
                 }`}
               >
-                <span className="text-slate-500 text-[10px]">{item.number}.</span>
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">{item.number}</span>
                 <span>{item.label}</span>
               </button>
             );
@@ -91,55 +95,81 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
-          {/* Terminal Launcher */}
+          {/* Light / Dark Luxury Switch */}
           <button
+            type="button"
+            id="theme-toggle-btn"
+            onClick={() => toggleTheme()}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium luxury-btn-ghost"
+            title="Switch Light / Dark theme"
+          >
+            <span className="theme-icon-to-dark items-center gap-1.5">
+              <Moon className="w-3.5 h-3.5 text-[var(--accent-royal)]" aria-hidden="true" />
+              <span className="hidden sm:inline">Obsidian</span>
+              <span className="sr-only">Switch to dark theme</span>
+            </span>
+            <span className="theme-icon-to-light items-center gap-1.5">
+              <Sun className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
+              <span className="hidden sm:inline">Ivory</span>
+              <span className="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+
+          {/* Interactive Shell */}
+          <button
+            type="button"
             onClick={onOpenTerminal}
             id="nav-terminal-btn"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono text-slate-300 bg-[#111113] hover:bg-[#1E293B] border border-[#1E293B] hover:border-cyan-500/50 transition-colors"
-            title="Open Interactive Shell"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono luxury-btn-ghost"
+            title="Open Interactive CLI"
           >
-            <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden sm:inline">Shell</span>
+            <Terminal className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
+            <span className="hidden sm:inline">CLI</span>
           </button>
 
           {/* Resume CTA */}
           <button
+            type="button"
             onClick={onOpenResume}
             id="nav-resume-btn"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium text-white bg-[#0EA5E9] hover:bg-[#0284c7] border border-[#38bdf8]/30 shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold luxury-btn-primary"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Resume</span>
           </button>
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             id="mobile-menu-toggle"
-            className="md:hidden p-1.5 text-slate-400 hover:text-white hover:bg-[#1E293B] rounded transition-colors"
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            className="md:hidden p-2 rounded-lg luxury-btn-ghost"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#1E293B] bg-[#0A0A0B]/95 backdrop-blur-xl px-4 pt-2 pb-4 space-y-1">
+        <div className="md:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 pt-2 pb-4 space-y-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleItemClick(item.id)}
-                className={`w-full text-left px-3 py-2.5 rounded text-xs font-mono flex items-center justify-between ${
+                className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium flex items-center justify-between ${
                   isActive
-                    ? 'text-[#89ceff] bg-[#1E293B] border-l-2 border-[#0EA5E9]'
-                    : 'text-slate-400 hover:text-white hover:bg-[#111113]'
+                    ? 'bg-[var(--accent-gold-soft)] text-[var(--accent-gold)] border border-[var(--accent-gold)]'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-recessed)]'
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="text-slate-500">{item.number}</span>
+                <span className="font-mono text-[var(--text-muted)]">{item.number}</span>
               </button>
             );
           })}
