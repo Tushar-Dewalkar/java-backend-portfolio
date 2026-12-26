@@ -1,6 +1,9 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { EXPERIENCE_ITEMS } from '../data/portfolioData';
 import { Calendar } from 'lucide-react';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const ExperienceSection: React.FC = () => {
   return (
@@ -14,13 +17,20 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         <div className="relative border-l border-[var(--border-strong)] ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
-          {EXPERIENCE_ITEMS.map((item) => {
+          {EXPERIENCE_ITEMS.map((item, idx) => {
             const isWork = item.type === 'work';
 
             return (
-              <div key={item.id} className="relative group">
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.36, delay: idx * 0.04, ease: EASE }}
+                className="relative group"
+              >
                 <div
-                  className={`absolute -left-[31px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full border-2 border-[var(--bg-canvas)] ${
+                  className={`absolute -left-[31px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full border-2 border-[var(--bg-canvas)] transition-transform group-hover:scale-125 ${
                     isWork ? 'bg-[var(--accent-gold)]' : 'bg-[var(--accent-royal)]'
                   }`}
                 />
@@ -81,14 +91,17 @@ export const ExperienceSection: React.FC = () => {
                   {item.tags && (
                     <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
                       {item.tags.map((tag, tIdx) => (
-                        <span key={tIdx} className="px-2.5 py-1 text-[11px] font-mono rounded-md luxury-chip">
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-1 text-[11px] font-mono rounded-md luxury-chip"
+                        >
                           {tag}
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

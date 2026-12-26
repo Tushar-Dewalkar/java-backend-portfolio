@@ -77,6 +77,22 @@ export const ShopKartCaseStudy: React.FC<ShopKartCaseStudyProps> = ({ onNavigate
               <span className="text-[var(--status-emerald)] font-semibold">React.js</span>
             </div>
           </div>
+
+          <div className="browser-frame mt-2">
+            <div className="browser-chrome">
+              <div className="browser-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="browser-url">shopkart.local / architecture-overview</span>
+            </div>
+            <img
+              src="/images/shopkart.png"
+              alt="ShopKart Multi-Tier Spring Boot Architecture"
+              className="w-full h-auto block"
+            />
+          </div>
         </div>
       </div>
 

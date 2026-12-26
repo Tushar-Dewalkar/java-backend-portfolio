@@ -224,6 +224,115 @@
   border: 1px solid #242c3f;
 }
 
+/* Creative Royal Interactive Effects */
+.luxury-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-gold-soft),
+    transparent 55%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.luxury-spotlight:hover::before {
+  opacity: 1;
+}
+
+.luxury-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .luxury-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .luxury-sheen:hover::after {
+    transform: translateX(120%);
+  }
+
+  .crest-float {
+    animation: crestFloat 6s ease-in-out infinite;
+  }
+}
+
+@keyframes crestFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.browser-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-luxury);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.browser-frame:hover {
+  border-color: var(--accent-gold);
+}
+
+.browser-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-recessed);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.browser-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.browser-url {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Accessible CSS-driven icon visibility for the theme switch */
 .theme-icon-to-dark {
   display: inline-flex;
@@ -263,8 +372,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
   }
 }

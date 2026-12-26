@@ -221,9 +221,17 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   },
 ];
 
+export const HERO_SPECIALTIES = [
+  'RESTful Java & Spring Boot Systems',
+  'Next.js 16 & TypeScript Platforms',
+  'PostgreSQL SKIP LOCKED Queues',
+  'Automated FFmpeg & AI Media Pipelines',
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'faceless-shorts-studio',
+    category: 'fullstack',
     badge: 'FLAGSHIP · 2026',
     stackSummary: 'NEXT.JS 16 · POSTGRESQL · FFMPEG QA',
     title: 'Faceless Shorts Studio',
@@ -242,9 +250,11 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Tushar-Dewalkar/faceless-shorts',
     imageUrl: '/images/faceless-shorts.png',
     imageAlt: 'Faceless Shorts Studio live showcase and telemetry dashboard',
+    displayHost: 'faceless-shorts-studio-rose.vercel.app',
   },
   {
     id: 'lumina-crm',
+    category: 'fullstack',
     badge: 'FEATURED · 2026',
     stackSummary: 'TYPESCRIPT · GEMINI API · VERCEL',
     title: 'Lumina CRM',
@@ -252,17 +262,21 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Modern freelance client workspace featuring structured pipeline tracking, client databases, and automated proposal document generation powered by the Gemini API.',
     highlights: [
-      'Interactive deal pipeline and client record management',
+      'Interactive deal pipeline and revenue forecasting dashboard',
       'Automated AI-assisted proposal drafting via Gemini API',
-      'Type-safe TypeScript architecture deployed live on Vercel',
+      'Type-safe TypeScript architecture with sandbox demo login',
     ],
     tags: ['TypeScript', 'React', 'Gemini API', 'CRM Pipeline', 'Vercel'],
     featured: true,
     liveUrl: 'https://lumina-crm-nine.vercel.app',
     githubUrl: 'https://github.com/Tushar-Dewalkar/lumina-crm',
+    imageUrl: '/images/lumina-crm.png',
+    imageAlt: 'Lumina CRM live pipeline analytics and proposal workspace',
+    displayHost: 'lumina-crm-nine.vercel.app',
   },
   {
     id: 'shopkart',
+    category: 'backend',
     badge: 'BACKEND CASE STUDY · 2026',
     stackSummary: 'JAVA · SPRING BOOT · REACT · POSTGRESQL',
     title: 'ShopKart',
@@ -273,15 +287,19 @@ export const PROJECTS: ProjectItem[] = [
       'RESTful Spring Boot controllers & layered service architecture',
       'JWT-secured authentication & role-based access control',
       'Relational MySQL / PostgreSQL schema with JPA & Hibernate',
-      'Interactive API simulator & architecture blueprint included below',
+      'Interactive API simulator & architecture blueprint included',
     ],
     tags: ['Java', 'Spring Boot', 'Hibernate', 'React.js', 'PostgreSQL', 'REST API'],
     caseStudySection: 'shopkart-study',
     githubUrl: 'https://github.com/Tushar-Dewalkar',
+    imageUrl: '/images/shopkart.png',
+    imageAlt: 'ShopKart multi-tier Spring Boot and React architecture blueprint',
+    displayHost: 'shopkart.local / case-study',
   },
   {
     id: 'ecommerce-web',
-    badge: 'FRONTEND CASE STUDY',
+    category: 'frontend',
+    badge: 'LIVE FRONTEND · 2026',
     stackSummary: 'HTML5 · CSS GRID · VANILLA JS',
     title: 'Beats E-Commerce Storefront',
     subtitle: 'Responsive Audio Storefront with Vanilla State Management',
@@ -289,13 +307,16 @@ export const PROJECTS: ProjectItem[] = [
       'Clean responsive storefront built without heavy frameworks to demonstrate semantic HTML, CSS Grid systems, and deterministic cart state dispatching.',
     highlights: [
       'Adaptive multi-column CSS Grid product showcase',
-      'Interactive cart reducer with live total & quantity controls',
-      'Interactive cart state simulator available in case study',
+      'Interactive cart badge & toast notification state engine',
+      'Self-contained local product renders deployed on GitHub Pages',
     ],
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'GitHub Pages'],
     liveUrl: 'https://tushar-dewalkar.github.io/Beats-Headphones-Webpage/',
     caseStudySection: 'ecommerce-study',
     githubUrl: 'https://github.com/Tushar-Dewalkar/Beats-Headphones-Webpage',
+    imageUrl: '/images/beats-headphones.png',
+    imageAlt: 'Beats 3 responsive dark product landing page',
+    displayHost: 'tushar-dewalkar.github.io/Beats-Headphones-Webpage',
   },
 ];
 

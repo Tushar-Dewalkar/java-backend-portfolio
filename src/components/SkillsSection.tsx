@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { motion } from 'motion/react';
+import { PROJECTS, SKILL_CATEGORIES } from '../data/portfolioData';
 import { Cpu, Terminal, Layers, Database, Code2 } from 'lucide-react';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const SkillsSection: React.FC = () => {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -21,17 +24,33 @@ export const SkillsSection: React.FC = () => {
     }
   };
 
+  const matchingProjects = selectedTag
+    ? PROJECTS.filter((p) => {
+        const hay = `${p.title} ${p.stackSummary} ${p.tags.join(' ')} ${p.description}`.toLowerCase();
+        const needle = selectedTag.toLowerCase().split(' ')[0].replace(/[^a-z0-9]/g, '');
+        return needle.length >= 2 && hay.includes(needle);
+      })
+    : [];
+
   return (
     <section id="skills" className="relative z-10 py-16 border-t border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="flex items-center gap-4">
-          <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
-            02 · Technical Stack
-          </span>
-          <div className="luxury-gold-rule flex-1" />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4 flex-1">
+            <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase whitespace-nowrap">
+              02 · Technical Stack
+            </span>
+            <div className="luxury-gold-rule flex-1" />
+          </div>
+          {selectedTag && (
+            <div className="text-xs font-mono px-3 py-1 rounded-full luxury-recessed text-[var(--accent-gold)]">
+              {matchingProjects.length > 0
+                ? `${selectedTag} → ${matchingProjects.map((p) => p.title).join(', ')}`
+                : `${selectedTag} · Core Engineering Stack`}
+            </div>
+          )}
         </div>
 
-        {/* Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {SKILL_CATEGORIES.map((cat, idx) => {
             const colSpanClass =
@@ -42,8 +61,12 @@ export const SkillsSection: React.FC = () => {
                   : 'lg:col-span-6';
 
             return (
-              <div
+              <motion.div
                 key={idx}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.36, delay: idx * 0.04, ease: EASE }}
                 className={`${colSpanClass} luxury-card rounded-2xl p-6 flex flex-col justify-between space-y-4`}
               >
                 <div className="space-y-3">
@@ -72,11 +95,13 @@ export const SkillsSection: React.FC = () => {
                   {cat.skills.map((skill, sIdx) => {
                     const isSelected = selectedTag === skill;
                     return (
-                      <button
+                      <motion.button
                         key={sIdx}
                         type="button"
+                        whileHover={{ scale: 1.04 }}
+                        whileTap={{ scale: 0.97 }}
                         onClick={() => setSelectedTag(isSelected ? null : skill)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors flex items-center gap-1.5 ${
                           isSelected
                             ? 'luxury-btn-primary'
                             : 'luxury-chip hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
@@ -84,17 +109,22 @@ export const SkillsSection: React.FC = () => {
                       >
                         <span className="text-[10px] opacity-75">◆</span>
                         <span>{skill}</span>
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* Code Highlight Panel (always crisp dark syntax container) */}
-        <div className="luxury-card rounded-2xl p-5 space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.36, ease: EASE }}
+          className="luxury-card rounded-2xl p-5 space-y-3"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
             <div className="flex items-center gap-2 text-xs font-mono">
               <span className="text-[var(--accent-gold)] font-bold">SQL</span>
@@ -115,7 +145,7 @@ ORDER BY created_at ASC
 LIMIT 1
 FOR UPDATE SKIP LOCKED;`}
           </pre>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

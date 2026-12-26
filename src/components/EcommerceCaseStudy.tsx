@@ -110,6 +110,22 @@ export const EcommerceCaseStudy: React.FC<EcommerceCaseStudyProps> = ({ onNaviga
               </li>
             ))}
           </ul>
+
+          <div className="browser-frame mt-4">
+            <div className="browser-chrome">
+              <div className="browser-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="browser-url">tushar-dewalkar.github.io/Beats-Headphones-Webpage</span>
+            </div>
+            <img
+              src="/images/beats-headphones.png"
+              alt="Beats 3 Live Storefront Preview"
+              className="w-full h-auto block"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

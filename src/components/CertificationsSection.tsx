@@ -1,6 +1,9 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 import { Award, ShieldCheck, Terminal, Cpu, BarChart3, ExternalLink } from 'lucide-react';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const CertificationsSection: React.FC = () => {
   const getCertIcon = (icon: string) => {
@@ -33,7 +36,7 @@ export const CertificationsSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {CERTIFICATIONS.map((cert) => {
+          {CERTIFICATIONS.map((cert, idx) => {
             const colSpanClass =
               cert.span === 'col-8'
                 ? 'lg:col-span-8'
@@ -42,8 +45,13 @@ export const CertificationsSection: React.FC = () => {
                   : 'lg:col-span-6';
 
             return (
-              <div
+              <motion.div
                 key={cert.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.36, delay: idx * 0.04, ease: EASE }}
+                whileHover={{ y: -3 }}
                 className={`${colSpanClass} luxury-card rounded-2xl p-6 flex flex-col justify-between space-y-4`}
               >
                 <div className="space-y-3">
@@ -93,7 +101,7 @@ export const CertificationsSection: React.FC = () => {
                     </a>
                   )}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

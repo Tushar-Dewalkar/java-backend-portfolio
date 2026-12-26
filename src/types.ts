@@ -10,8 +10,11 @@ export type ActiveSection =
   | 'ecommerce-study'
   | '404';
 
+export type ProjectCategory = 'all' | 'fullstack' | 'backend' | 'frontend';
+
 export interface ProjectItem {
   id: string;
+  category: Exclude<ProjectCategory, 'all'>;
   badge: string;
   stackSummary: string;
   title: string;
@@ -23,8 +26,9 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   caseStudySection?: 'shopkart-study' | 'ecommerce-study';
-  imageUrl?: string;
-  imageAlt?: string;
+  imageUrl: string;
+  imageAlt: string;
+  displayHost: string;
 }
 
 export interface DomainContext {

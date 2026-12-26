@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import { ActiveSection } from './types';
 import { applyThemePreference, getStoredTheme } from './lib/theme';
 import { ShaderBackground } from './components/ShaderBackground';
@@ -22,7 +23,9 @@ export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
-  // Sync color-scheme preference across tabs
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === 'color-scheme') {
@@ -33,7 +36,6 @@ export function App() {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  // Sync hash routing
   useEffect(() => {
     const handleHashChange = () => {
       const rawHash = window.location.hash.replace('#', '');
@@ -78,7 +80,7 @@ export function App() {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 50);
+      }, 60);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -87,50 +89,92 @@ export function App() {
   const is404 = activeSection === '404';
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] relative font-sans flex flex-col">
-      <ShaderBackground />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] relative font-sans flex flex-col">
+        {/* Top Royal Gold Reading Progress Line */}
+        <motion.div
+          className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[var(--accent-royal)] via-[var(--accent-gold)] to-[var(--accent-gold)] origin-left z-50 pointer-events-none"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
 
-      <Header
-        activeSection={activeSection}
-        onNavigate={handleNavigate}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-      />
+        <ShaderBackground />
 
-      <main className="flex-1 relative z-10">
-        {activeSection === 'shopkart-study' ? (
-          <ShopKartCaseStudy onNavigate={handleNavigate} />
-        ) : activeSection === 'ecommerce-study' ? (
-          <EcommerceCaseStudy onNavigate={handleNavigate} />
-        ) : is404 ? (
-          <NotFoundView onNavigate={handleNavigate} />
-        ) : (
-          <div className="space-y-4">
-            <HeroSection
-              onNavigate={handleNavigate}
-              onOpenResume={() => setIsResumeOpen(true)}
-              onOpenTerminal={() => setIsTerminalOpen(true)}
-            />
-            <AboutSection />
-            <SkillsSection />
-            <ExperienceSection />
-            <ProjectsSection onNavigate={handleNavigate} />
-            <CertificationsSection />
-            <ContactSection />
-          </div>
-        )}
-      </main>
+        <Header
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+        />
 
-      <Footer onNavigate={handleNavigate} onOpenTerminal={() => setIsTerminalOpen(true)} />
+        <main className="flex-1 relative z-10">
+          <AnimatePresence mode="wait">
+            {activeSection === 'shopkart-study' ? (
+              <motion.div
+                key="shopkart-study"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ShopKartCaseStudy onNavigate={handleNavigate} />
+              </motion.div>
+            ) : activeSection === 'ecommerce-study' ? (
+              <motion.div
+                key="ecommerce-study"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <EcommerceCaseStudy onNavigate={handleNavigate} />
+              </motion.div>
+            ) : is404 ? (
+              <motion.div
+                key="not-found"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                <NotFoundView onNavigate={handleNavigate} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="main-flow"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-4"
+              >
+                <HeroSection
+                  onNavigate={handleNavigate}
+                  onOpenResume={() => setIsResumeOpen(true)}
+                  onOpenTerminal={() => setIsTerminalOpen(true)}
+                />
+                <AboutSection />
+                <SkillsSection />
+                <ExperienceSection />
+                <ProjectsSection onNavigate={handleNavigate} />
+                <CertificationsSection />
+                <ContactSection />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
 
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+        <Footer onNavigate={handleNavigate} onOpenTerminal={() => setIsTerminalOpen(true)} />
 
-      <TerminalDrawer
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-        onNavigate={handleNavigate}
-      />
-    </div>
+        <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+
+        <TerminalDrawer
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+          onNavigate={handleNavigate}
+        />
+      </div>
+    </MotionConfig>
   );
 }
 
