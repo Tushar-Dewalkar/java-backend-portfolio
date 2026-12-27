@@ -19,7 +19,7 @@ export const PERSONAL_INFO = {
     'Software Engineer (MCA ’26) currently working as an Analyst Trainee in Cognizant’s ADM unit in Pune, with hands-on engineering depth across Java, Spring Boot, TypeScript, Next.js, PostgreSQL, and FFmpeg automation.',
   mcaHighlight:
     'Focused on defensive architecture, resilient background queues, and production-grade user experiences.',
-  email: 'dewalkartushar@gmail.com',
+  email: 'tushardewalkar1234@gmail.com',
   location: 'Pune, Maharashtra, India',
   remoteAvailability: 'Pune, India · Open to Software Engineering Roles',
   degree: 'Master of Computer Applications (MCA ’26)',
