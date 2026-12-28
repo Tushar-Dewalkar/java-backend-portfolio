@@ -8,13 +8,13 @@
 
   /* Raw palette tokens — Imperial Ivory (Light) vs Obsidian Dragon Sky (Dark Default) */
   --canvas-light: #faf7f0;
-  --canvas-dark: #07080d;
+  --canvas-dark: #06070c;
   --surface-light: rgba(255, 255, 255, 0.84);
-  --surface-dark: rgba(14, 17, 26, 0.66);
+  --surface-dark: rgba(13, 16, 25, 0.64);
   --recessed-light: rgba(242, 235, 220, 0.86);
-  --recessed-dark: rgba(22, 26, 39, 0.72);
+  --recessed-dark: rgba(20, 24, 37, 0.72);
   --header-light: rgba(250, 247, 240, 0.78);
-  --header-dark: rgba(8, 10, 16, 0.62);
+  --header-dark: rgba(7, 9, 15, 0.62);
 
   --border-light: rgba(185, 146, 75, 0.25);
   --border-dark: rgba(235, 198, 118, 0.2);
@@ -52,11 +52,11 @@
   --shadow-dark: 0 24px 56px -14px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 232, 179, 0.08) inset;
 
   --scrollbar-track-light: #f3ede0;
-  --scrollbar-track-dark: #07080d;
+  --scrollbar-track-dark: #06070c;
   --scrollbar-thumb-light: #b9a786;
   --scrollbar-thumb-dark: #2c3348;
 
-  /* Default to Obsidian Dark first so 3D White-Gold Dragon shines cleanly */
+  /* Default to Obsidian Dark */
   --bg-canvas: var(--canvas-dark);
   --bg-surface: var(--surface-dark);
   --bg-recessed: var(--recessed-dark);
@@ -145,7 +145,6 @@
   }
 }
 
-/* Celestial Obsidian & Gold Frosted Glass Surfaces */
 .luxury-header {
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-subtle);
@@ -323,7 +322,6 @@
   text-overflow: ellipsis;
 }
 
-/* Theme switch icon visibility */
 .theme-icon-to-dark {
   display: inline-flex;
 }

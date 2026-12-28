@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import { ActiveSection } from '../types';
 import {
   ArrowRight,
@@ -51,7 +51,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Signature Frosted Glass Hero Card */}
+          {/* Left Frosted Glass Hero Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -71,7 +71,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-medium text-[var(--text-primary)]">
               <span>Analyst Trainee @</span>
               <span className="inline-flex items-center gap-2 font-semibold text-[#5b9eff]">
-                {/* Geometric Cognizant emblem */}
                 <svg viewBox="0 0 28 24" className="w-6 h-5 shrink-0" aria-hidden="true">
                   <polygon points="8,2 20,2 14,12 2,12" fill="#38bdf8" opacity="0.9" />
                   <polygon points="14,12 26,12 20,22 8,22" fill="#2563eb" opacity="0.95" />
@@ -89,11 +88,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Turning ideas into impactful solutions, one line of code at a time.
               </p>
               <p className="font-mono text-xs text-[var(--text-muted)]">
-                Java · Spring Boot · TypeScript · Next.js 16 · PostgreSQL · Azure &amp; AWS Foundations
+                Java · Spring Boot · TypeScript · Next.js · PostgreSQL · Azure &amp; AWS (Learning)
               </p>
             </div>
 
-            {/* Action Pills matching reference layout */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
@@ -142,22 +140,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </motion.div>
 
-          {/* Right Floating Career Highlights Card (anchored neatly above/beside dragon curve) */}
+          {/* Right Factual Credentials Card (zero inflated metrics) */}
           <div className="lg:col-span-5 flex lg:justify-end">
             <motion.div
               initial={{ opacity: 0, x: 18 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
               onMouseMove={handleCardMove}
-              className="w-full max-w-[270px] luxury-glass-card luxury-spotlight rounded-2xl p-5 sm:p-6 space-y-5 crest-float"
+              className="w-full max-w-[275px] luxury-glass-card luxury-spotlight rounded-2xl p-5 sm:p-6 space-y-5 crest-float"
             >
               <div className="flex items-center gap-3.5">
                 <div className="flex items-center justify-center w-10 h-10 rounded-xl luxury-recessed text-[var(--accent-gold)] shrink-0">
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">1+</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Year Experience</div>
+                  <div className="text-base font-bold text-[var(--text-primary)] leading-tight">
+                    Cognizant ADM
+                  </div>
+                  <div className="text-xs text-[var(--text-secondary)]">
+                    Analyst Trainee · Sep 2026
+                  </div>
                 </div>
               </div>
 
@@ -166,8 +168,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <Code2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">5+</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Live Projects</div>
+                  <div className="text-base font-bold text-[var(--text-primary)] leading-tight">
+                    {PROJECTS.length} Builds
+                  </div>
+                  <div className="text-xs text-[var(--text-secondary)]">
+                    Java, Spring Boot &amp; Next.js
+                  </div>
                 </div>
               </div>
 
@@ -176,8 +182,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <GraduationCap className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">MCA</div>
-                  <div className="text-xs text-[var(--text-secondary)]">8.8 CGPA Completed</div>
+                  <div className="text-base font-bold text-[var(--text-primary)] leading-tight">
+                    MCA ’26
+                  </div>
+                  <div className="text-xs text-[var(--text-secondary)]">
+                    8.8 CGPA · MIT Aurangabad
+                  </div>
                 </div>
               </div>
             </motion.div>

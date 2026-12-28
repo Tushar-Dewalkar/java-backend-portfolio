@@ -45,7 +45,6 @@ export const Header: React.FC<HeaderProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Imperial Monogram Emblem */}
         <button
           type="button"
           onClick={() => handleItemClick('home')}
@@ -71,7 +70,6 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </button>
 
-        {/* Center Navigation matching clean executive rhythm */}
         <nav className="hidden md:flex items-center gap-6" aria-label="Primary navigation">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -99,7 +97,6 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Right Controls */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -154,7 +151,6 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 pt-2 pb-4 space-y-1">
           {navItems.map((item) => {

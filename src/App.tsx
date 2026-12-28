@@ -92,7 +92,6 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] relative font-sans flex flex-col">
-        {/* Top Royal Gold Reading Progress Line */}
         <motion.div
           className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[var(--accent-royal)] via-[var(--accent-gold)] to-[var(--accent-gold)] origin-left z-50 pointer-events-none"
           style={{ scaleX }}

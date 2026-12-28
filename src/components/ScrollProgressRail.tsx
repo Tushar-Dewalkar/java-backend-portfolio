@@ -47,7 +47,7 @@ export const ScrollProgressRail: React.FC<ScrollProgressRailProps> = ({
 
     elements.forEach(({ el }) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [onActiveChange]);
 
   return (
     <aside
