@@ -1,140 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Raw palette tokens — Royal Ivory (Light) vs Obsidian Sovereign (Dark) */
-    --canvas-light: #fbf9f4;
-    --canvas-dark: #090b10;
-    --surface-light: #ffffff;
-    --surface-dark: #11151f;
-    --recessed-light: #f3ede0;
-    --recessed-dark: #161b28;
-    --header-light: rgba(251, 249, 244, 0.88);
-    --header-dark: rgba(9, 11, 16, 0.88);
+  /* Raw palette tokens — Imperial Ivory (Light) vs Obsidian Dragon Sky (Dark Default) */
+  --canvas-light: #faf7f0;
+  --canvas-dark: #07080d;
+  --surface-light: rgba(255, 255, 255, 0.84);
+  --surface-dark: rgba(14, 17, 26, 0.66);
+  --recessed-light: rgba(242, 235, 220, 0.86);
+  --recessed-dark: rgba(22, 26, 39, 0.72);
+  --header-light: rgba(250, 247, 240, 0.78);
+  --header-dark: rgba(8, 10, 16, 0.62);
 
-    --border-light: #e5dccb;
-    --border-dark: #252d40;
-    --border-strong-light: #c8b691;
-    --border-strong-dark: #3b4764;
+  --border-light: rgba(185, 146, 75, 0.25);
+  --border-dark: rgba(235, 198, 118, 0.2);
+  --border-strong-light: rgba(162, 116, 36, 0.45);
+  --border-strong-dark: rgba(242, 206, 126, 0.42);
 
-    --ink-primary-light: #111827;
-    --ink-primary-dark: #f4f1ea;
-    --ink-secondary-light: #374151;
-    --ink-secondary-dark: #c2cada;
-    --ink-muted-light: #647084;
-    --ink-muted-dark: #8894aa;
+  --ink-primary-light: #121722;
+  --ink-primary-dark: #f7f4ec;
+  --ink-secondary-light: #353f52;
+  --ink-secondary-dark: #cbd2e0;
+  --ink-muted-light: #647084;
+  --ink-muted-dark: #949eb2;
 
-    /* Royal accents (WCAG AA compliant on both canvases) */
-    --gold-light: #8f6314;
-    --gold-dark: #e2be67;
-    --gold-soft-light: rgba(143, 99, 20, 0.09);
-    --gold-soft-dark: rgba(226, 190, 103, 0.12);
+  /* Warm Champagne Gold & Sovereign Blue accents */
+  --gold-light: #9e6b15;
+  --gold-dark: #eec674;
+  --gold-soft-light: rgba(158, 107, 21, 0.1);
+  --gold-soft-dark: rgba(238, 198, 116, 0.14);
 
-    --royal-light: #18294d;
-    --royal-dark: #93b4ff;
-    --royal-btn-light: #18294d;
-    --royal-btn-dark: #d9b25f;
-    --royal-btn-hover-light: #0f1c38;
-    --royal-btn-hover-dark: #e7c577;
-    --royal-btn-ink-light: #fbf9f4;
-    --royal-btn-ink-dark: #0b0e14;
+  --royal-light: #1e40af;
+  --royal-dark: #60a5fa;
+  --royal-btn-light: #18294d;
+  --royal-btn-dark: #e8be66;
+  --royal-btn-hover-light: #0f1c38;
+  --royal-btn-hover-dark: #f5d388;
+  --royal-btn-ink-light: #fbf9f4;
+  --royal-btn-ink-dark: #0a0c12;
 
-    --emerald-light: #0f766e;
-    --emerald-dark: #34d399;
-    --emerald-soft-light: rgba(15, 118, 110, 0.1);
-    --emerald-soft-dark: rgba(52, 211, 153, 0.12);
+  --emerald-light: #0f766e;
+  --emerald-dark: #34d399;
+  --emerald-soft-light: rgba(15, 118, 110, 0.1);
+  --emerald-soft-dark: rgba(52, 211, 153, 0.12);
 
-    --shadow-light: 0 12px 34px -12px rgba(24, 41, 77, 0.1), 0 1px 2px rgba(24, 41, 77, 0.05);
-    --shadow-dark: 0 18px 42px -12px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(226, 190, 103, 0.08);
+  --shadow-light: 0 18px 42px -14px rgba(24, 34, 56, 0.12), 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+  --shadow-dark: 0 24px 56px -14px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 232, 179, 0.08) inset;
 
-    --scrollbar-track-light: #f3ede0;
-    --scrollbar-track-dark: #090b10;
-    --scrollbar-thumb-light: #b9a786;
-    --scrollbar-thumb-dark: #2c354c;
+  --scrollbar-track-light: #f3ede0;
+  --scrollbar-track-dark: #07080d;
+  --scrollbar-thumb-light: #b9a786;
+  --scrollbar-thumb-dark: #2c3348;
 
-    /* Default light fallback before @supports / light-dark */
-    --bg-canvas: var(--canvas-light);
-    --bg-surface: var(--surface-light);
-    --bg-recessed: var(--recessed-light);
-    --bg-header: var(--header-light);
-    --border-subtle: var(--border-light);
-    --border-strong: var(--border-strong-light);
-    --text-primary: var(--ink-primary-light);
-    --text-secondary: var(--ink-secondary-light);
-    --text-muted: var(--ink-muted-light);
-    --accent-gold: var(--gold-light);
-    --accent-gold-soft: var(--gold-soft-light);
-    --accent-royal: var(--royal-light);
-    --btn-primary-bg: var(--royal-btn-light);
-    --btn-primary-hover: var(--royal-btn-hover-light);
-    --btn-primary-ink: var(--royal-btn-ink-light);
-    --status-emerald: var(--emerald-light);
-    --status-emerald-soft: var(--emerald-soft-light);
-    --shadow-luxury: var(--shadow-light);
-    --scrollbar-track: var(--scrollbar-track-light);
-    --scrollbar-thumb: var(--scrollbar-thumb-light);
+  /* Default to Obsidian Dark first so 3D White-Gold Dragon shines cleanly */
+  --bg-canvas: var(--canvas-dark);
+  --bg-surface: var(--surface-dark);
+  --bg-recessed: var(--recessed-dark);
+  --bg-header: var(--header-dark);
+  --border-subtle: var(--border-dark);
+  --border-strong: var(--border-strong-dark);
+  --text-primary: var(--ink-primary-dark);
+  --text-secondary: var(--ink-secondary-dark);
+  --text-muted: var(--ink-muted-dark);
+  --accent-gold: var(--gold-dark);
+  --accent-gold-soft: var(--gold-soft-dark);
+  --accent-royal: var(--royal-dark);
+  --btn-primary-bg: var(--royal-btn-dark);
+  --btn-primary-hover: var(--royal-btn-hover-dark);
+  --btn-primary-ink: var(--royal-btn-ink-dark);
+  --status-emerald: var(--emerald-dark);
+  --status-emerald-soft: var(--emerald-soft-dark);
+  --shadow-luxury: var(--shadow-dark);
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
 
-    @media (prefers-color-scheme: dark) {
-      --bg-canvas: var(--canvas-dark);
-      --bg-surface: var(--surface-dark);
-      --bg-recessed: var(--recessed-dark);
-      --bg-header: var(--header-dark);
-      --border-subtle: var(--border-dark);
-      --border-strong: var(--border-strong-dark);
-      --text-primary: var(--ink-primary-dark);
-      --text-secondary: var(--ink-secondary-dark);
-      --text-muted: var(--ink-muted-dark);
-      --accent-gold: var(--gold-dark);
-      --accent-gold-soft: var(--gold-soft-dark);
-      --accent-royal: var(--royal-dark);
-      --btn-primary-bg: var(--royal-btn-dark);
-      --btn-primary-hover: var(--royal-btn-hover-dark);
-      --btn-primary-ink: var(--royal-btn-ink-dark);
-      --status-emerald: var(--emerald-dark);
-      --status-emerald-soft: var(--emerald-soft-dark);
-      --shadow-luxury: var(--shadow-dark);
-      --scrollbar-track: var(--scrollbar-track-dark);
-      --scrollbar-thumb: var(--scrollbar-thumb-dark);
-    }
-
-    @supports (color: light-dark(white, black)) {
-      --bg-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
-      --bg-surface: light-dark(var(--surface-light), var(--surface-dark));
-      --bg-recessed: light-dark(var(--recessed-light), var(--recessed-dark));
-      --bg-header: light-dark(var(--header-light), var(--header-dark));
-      --border-subtle: light-dark(var(--border-light), var(--border-dark));
-      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
-      --text-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
-      --text-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
-      --text-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
-      --accent-gold: light-dark(var(--gold-light), var(--gold-dark));
-      --accent-gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
-      --accent-royal: light-dark(var(--royal-light), var(--royal-dark));
-      --btn-primary-bg: light-dark(var(--royal-btn-light), var(--royal-btn-dark));
-      --btn-primary-hover: light-dark(var(--royal-btn-hover-light), var(--royal-btn-hover-dark));
-      --btn-primary-ink: light-dark(var(--royal-btn-ink-light), var(--royal-btn-ink-dark));
-      --status-emerald: light-dark(var(--emerald-light), var(--emerald-dark));
-      --status-emerald-soft: light-dark(var(--emerald-soft-light), var(--emerald-soft-dark));
-      --shadow-luxury: light-dark(var(--shadow-light), var(--shadow-dark));
-      --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
-      --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
-    }
-
-    color-scheme: light dark;
-    accent-color: var(--accent-gold);
-    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-
-    &:has(> head > meta[name="color-scheme"][content="dark"]) {
-      color-scheme: dark;
-    }
-
-    &:has(> head > meta[name="color-scheme"][content="light"]) {
-      color-scheme: light;
-    }
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --bg-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --bg-recessed: light-dark(var(--recessed-light), var(--recessed-dark));
+    --bg-header: light-dark(var(--header-light), var(--header-dark));
+    --border-subtle: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --text-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --text-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --text-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --accent-gold: light-dark(var(--gold-light), var(--gold-dark));
+    --accent-gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
+    --accent-royal: light-dark(var(--royal-light), var(--royal-dark));
+    --btn-primary-bg: light-dark(var(--royal-btn-light), var(--royal-btn-dark));
+    --btn-primary-hover: light-dark(var(--royal-btn-hover-light), var(--royal-btn-hover-dark));
+    --btn-primary-ink: light-dark(var(--royal-btn-ink-light), var(--royal-btn-ink-dark));
+    --status-emerald: light-dark(var(--emerald-light), var(--emerald-dark));
+    --status-emerald-soft: light-dark(var(--emerald-soft-light), var(--emerald-soft-dark));
+    --shadow-luxury: light-dark(var(--shadow-light), var(--shadow-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
+
+  color-scheme: dark;
+  accent-color: var(--accent-gold);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
 
 @layer base {
   body {
@@ -142,7 +120,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -150,54 +128,67 @@
     color: var(--btn-primary-ink);
   }
 
-  h1, h2, .font-display {
+  h1,
+  h2,
+  .font-display {
     font-family: var(--font-display);
   }
 
-  code, pre, .font-mono {
+  .font-serif-accent {
+    font-family: var(--font-serif);
+  }
+
+  code,
+  pre,
+  .font-mono {
     font-family: var(--font-mono);
   }
 }
 
-/* Royal Luxury Surfaces & Accents */
+/* Celestial Obsidian & Gold Frosted Glass Surfaces */
 .luxury-header {
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
 }
 
-.luxury-card {
+.luxury-card,
+.luxury-glass-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-luxury);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .luxury-card:hover {
-  border-color: var(--accent-gold);
+  border-color: var(--border-strong);
 }
 
 .luxury-recessed {
   background-color: var(--bg-recessed);
   border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
 }
 
 .luxury-btn-primary {
-  background-color: var(--btn-primary-bg);
+  background: linear-gradient(135deg, var(--btn-primary-bg), var(--btn-primary-hover));
   color: var(--btn-primary-ink);
-  border: 1px solid var(--btn-primary-bg);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--border-strong);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .luxury-btn-primary:hover {
-  background-color: var(--btn-primary-hover);
-  box-shadow: 0 8px 24px -8px var(--accent-gold);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px -8px var(--accent-gold);
 }
 
 .luxury-btn-ghost {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -219,12 +210,11 @@
 
 .luxury-code-panel {
   color-scheme: dark;
-  background-color: #0b0e16;
+  background-color: rgba(9, 12, 20, 0.9);
   color: #e2e8f0;
-  border: 1px solid #242c3f;
+  border: 1px solid rgba(238, 198, 116, 0.22);
 }
 
-/* Creative Royal Interactive Effects */
 .luxury-spotlight {
   position: relative;
   overflow: hidden;
@@ -261,7 +251,7 @@
     background: linear-gradient(
       115deg,
       transparent 30%,
-      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.26) 50%,
       transparent 70%
     );
     transform: translateX(-120%);
@@ -284,7 +274,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
   }
 }
 
@@ -333,21 +323,12 @@
   text-overflow: ellipsis;
 }
 
-/* Accessible CSS-driven icon visibility for the theme switch */
+/* Theme switch icon visibility */
 .theme-icon-to-dark {
   display: inline-flex;
 }
 .theme-icon-to-light {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark {
-    display: none;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light {
-    display: inline-flex;
-  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark {

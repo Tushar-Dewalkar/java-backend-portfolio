@@ -11,7 +11,7 @@ export function getStoredTheme(): ThemePreference {
   } catch {
     // ignore storage failures
   }
-  return 'light';
+  return 'dark';
 }
 
 export function getResolvedTheme(pref: ThemePreference = getStoredTheme()): 'light' | 'dark' {
@@ -19,7 +19,7 @@ export function getResolvedTheme(pref: ThemePreference = getStoredTheme()): 'lig
   if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
     return 'dark';
   }
-  return 'light';
+  return 'dark';
 }
 
 export function applyThemePreference(pref: ThemePreference): void {
@@ -46,8 +46,8 @@ export function toggleTheme(): 'light' | 'dark' {
 }
 
 export function getMetaContent(): ThemePreference {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') return 'dark';
   const raw = document.querySelector('meta[name="color-scheme"]')?.getAttribute('content');
   if (raw === 'dark' || raw === 'light' || raw === 'light dark') return raw;
-  return 'light';
+  return 'dark';
 }

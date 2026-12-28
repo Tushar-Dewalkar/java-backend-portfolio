@@ -15,7 +15,6 @@ interface ResumeModalProps {
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = React.useState(false);
-  const [downloading, setDownloading] = React.useState(false);
 
   if (!isOpen) return null;
 
@@ -52,20 +51,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
     navigator.clipboard.writeText(buildPlainResume());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownload = () => {
-    setDownloading(true);
-    const blob = new Blob([buildPlainResume()], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Tushar_Suresh_Dewalkar_Resume.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setTimeout(() => setDownloading(false), 900);
   };
 
   return (
@@ -105,16 +90,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               )}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
-            <button
-              type="button"
-              onClick={handleDownload}
+            <a
+              href="/Tushar_Dewalkar_Resume_ATS_2026.pdf"
+              download="Tushar_Dewalkar_Resume_ATS_2026.pdf"
               id="download-resume-modal-btn"
-              disabled={downloading}
               className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold luxury-btn-primary rounded-lg"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>{downloading ? 'Exporting...' : 'Download'}</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
             <button
               type="button"
               onClick={onClose}

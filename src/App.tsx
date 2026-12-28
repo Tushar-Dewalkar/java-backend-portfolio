@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'mot
 import { ActiveSection } from './types';
 import { applyThemePreference, getStoredTheme } from './lib/theme';
 import { ShaderBackground } from './components/ShaderBackground';
+import { ScrollProgressRail } from './components/ScrollProgressRail';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -99,6 +100,9 @@ export function App() {
         />
 
         <ShaderBackground />
+        {activeSection !== 'shopkart-study' && activeSection !== 'ecommerce-study' && !is404 ? (
+          <ScrollProgressRail onNavigate={handleNavigate} onActiveChange={setActiveSection} />
+        ) : null}
 
         <Header
           activeSection={activeSection}
@@ -154,9 +158,9 @@ export function App() {
                   onOpenTerminal={() => setIsTerminalOpen(true)}
                 />
                 <AboutSection />
+                <ProjectsSection onNavigate={handleNavigate} />
                 <SkillsSection />
                 <ExperienceSection />
-                <ProjectsSection onNavigate={handleNavigate} />
                 <CertificationsSection />
                 <ContactSection />
               </motion.div>

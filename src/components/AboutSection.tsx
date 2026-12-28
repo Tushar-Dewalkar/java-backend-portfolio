@@ -1,9 +1,28 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { PERSONAL_INFO, FOCUS_AREAS, METHODOLOGY_STEPS } from '../data/portfolioData';
-import { Server, Cpu, Database, Code, Shield, Network, MapPin } from 'lucide-react';
+import {
+  Bike,
+  Clapperboard,
+  Code,
+  Cpu,
+  Database,
+  Gamepad2,
+  MapPin,
+  Mountain,
+  Network,
+  Server,
+  Shield,
+} from 'lucide-react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const INTERESTS = [
+  { label: 'Trekking', icon: Mountain },
+  { label: 'Bike Rides', icon: Bike },
+  { label: 'Movies', icon: Clapperboard },
+  { label: 'Gaming', icon: Gamepad2 },
+] as const;
 
 export const AboutSection: React.FC = () => {
   const getFocusIcon = (iconName: string) => {
@@ -35,87 +54,94 @@ export const AboutSection: React.FC = () => {
   return (
     <section id="about" className="relative z-10 py-16 border-t border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section 01: Executive Profile */}
+        {/* Section 01: About Me — A Quick Glimpse (matched to visual reference) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.38, ease: EASE }}
+          transition={{ duration: 0.42, ease: EASE }}
           className="space-y-6"
         >
           <div className="flex items-center gap-4">
             <span className="font-mono text-xs font-semibold text-[var(--accent-gold)] tracking-[0.16em] uppercase">
-              01 · Executive Overview
+              About Me
             </span>
             <div className="luxury-gold-rule flex-1" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              <p>
-                I am an{' '}
-                <strong className="text-[var(--text-primary)] font-semibold">
-                  Analyst Trainee at Cognizant
-                </strong>{' '}
-                (ADM unit, Pune) and a{' '}
-                <strong className="text-[var(--text-primary)] font-semibold">
-                  Master of Computer Applications (MCA ’26)
-                </strong>{' '}
-                graduate from MIT Aurangabad. In my day-to-day enterprise role I focus on
-                application stability, issue analysis, and production reliability.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Narrative + Interest Tiles */}
+            <div className="lg:col-span-5 space-y-5">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">
+                A Quick Glimpse
+              </h2>
+
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                I&apos;m a passionate software engineer (MCA ’26, 8.8 CGPA) currently working at{' '}
+                <strong className="text-[var(--text-primary)] font-semibold">Cognizant</strong> as an
+                Analyst Trainee in Pune. I love building scalable Java &amp; TypeScript systems,
+                exploring Azure &amp; AWS cloud foundations, and pushing my engineering craft beyond
+                limits.
               </p>
-              <p>
-                Across hands-on engineering work, I build full-stack web applications and backend
-                systems using{' '}
-                <strong className="text-[var(--accent-royal)] font-semibold">
-                  Java, Spring Boot, TypeScript, Next.js, and PostgreSQL
-                </strong>{' '}
-                — including{' '}
-                <strong className="text-[var(--text-primary)]">Faceless Shorts Studio</strong> (an
-                end-to-end URL-to-video platform with atomic{' '}
-                <code className="text-xs px-1.5 py-0.5 rounded luxury-recessed">SKIP LOCKED</code>{' '}
-                queues and automated FFmpeg QA),{' '}
-                <strong className="text-[var(--text-primary)]">Lumina CRM</strong>, and{' '}
-                <strong className="text-[var(--text-primary)]">ShopKart</strong>.
-              </p>
-              <p>
-                I am also actively strengthening my cloud foundations across{' '}
-                <strong className="text-[var(--text-primary)]">Microsoft Azure and AWS</strong>{' '}
-                alongside modern serverless deployment workflows.
-              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5 pt-1">
+                {INTERESTS.map(({ label, icon: Icon }) => (
+                  <div
+                    key={label}
+                    className="luxury-glass-card rounded-xl px-3 py-3 flex flex-col items-center justify-center gap-1.5 text-center"
+                  >
+                    <Icon className="w-4 h-4 text-[var(--accent-gold)]" aria-hidden="true" />
+                    <span className="text-[11px] font-medium text-[var(--text-secondary)]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
+            {/* Center Mountain Sunrise Portrait */}
+            <div className="lg:col-span-4">
+              <div className="luxury-glass-card rounded-2xl p-1.5 overflow-hidden border-[var(--border-strong)]">
+                <img
+                  src="/images/about-mountain.jpg"
+                  alt="Tushar overlooking misty mountain valleys at golden sunrise"
+                  className="w-full h-60 sm:h-64 object-cover rounded-xl"
+                />
+              </div>
+            </div>
+
+            {/* Right Executive Dossier Card */}
             <div
               onMouseMove={handleCardMove}
-              className="lg:col-span-4 luxury-card luxury-spotlight rounded-2xl p-6 space-y-4"
+              className="lg:col-span-3 luxury-glass-card luxury-spotlight rounded-2xl p-5 space-y-3.5"
             >
-              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider pb-2.5 border-b border-[var(--border-subtle)]">
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] uppercase tracking-wider pb-2 border-b border-[var(--border-subtle)]">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Dossier Summary</span>
               </div>
               <div className="space-y-2.5 text-xs">
-                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
+                <div className="flex justify-between gap-2 py-1.5 border-b border-[var(--border-subtle)]">
                   <span className="text-[var(--text-muted)] font-mono">Role</span>
                   <span className="text-[var(--text-primary)] font-semibold text-right">
                     Analyst Trainee · Cognizant
                   </span>
                 </div>
-                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
-                  <span className="text-[var(--text-muted)] font-mono">Education</span>
+                <div className="flex justify-between gap-2 py-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="text-[var(--text-muted)] font-mono">Degree</span>
                   <span className="text-[var(--text-primary)] font-medium text-right">
-                    MCA ’26 · MIT Aurangabad
+                    MCA ’26 (8.8 CGPA)
                   </span>
                 </div>
-                <div className="flex justify-between gap-3 py-1.5 border-b border-[var(--border-subtle)]">
-                  <span className="text-[var(--text-muted)] font-mono">Base</span>
+                <div className="flex justify-between gap-2 py-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="text-[var(--text-muted)] font-mono">Stack</span>
                   <span className="text-[var(--text-primary)] font-medium text-right">
-                    {PERSONAL_INFO.location}
+                    Java · TS · Next.js · SQL
                   </span>
                 </div>
-                <div className="flex justify-between gap-3 py-1">
-                  <span className="text-[var(--text-muted)] font-mono">Cloud Track</span>
+                <div className="flex justify-between gap-2 py-1">
+                  <span className="text-[var(--text-muted)] font-mono">Cloud</span>
                   <span className="text-[var(--status-emerald)] font-semibold text-right">
-                    Azure &amp; AWS (Learning)
+                    Azure &amp; AWS (Foundations)
                   </span>
                 </div>
               </div>
@@ -181,7 +207,7 @@ export const AboutSection: React.FC = () => {
                 whileHover={{ y: -3 }}
                 className="luxury-card rounded-2xl p-5 space-y-2"
               >
-                <div className="font-display text-3xl font-bold text-[var(--accent-gold)] select-none">
+                <div className="font-serif-accent text-3xl font-bold text-[var(--accent-gold)] select-none">
                   {step.step}
                 </div>
                 <h4 className="text-sm font-semibold text-[var(--text-primary)]">{step.title}</h4>

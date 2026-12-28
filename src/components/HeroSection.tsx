@@ -1,18 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { HERO_SPECIALTIES, PERSONAL_INFO } from '../data/portfolioData';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { ActiveSection } from '../types';
 import {
   ArrowRight,
-  Download,
-  Mail,
-  Terminal,
-  Server,
+  Briefcase,
   CheckCircle2,
+  ChevronDown,
+  Code2,
   Copy,
-  Sparkles,
-  Pause,
-  Play,
+  Download,
+  FileText,
+  GraduationCap,
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -26,25 +25,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
   onOpenResume,
-  onOpenTerminal,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [specialtyIdx, setSpecialtyIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
-      setSpecialtyIdx((i) => (i + 1) % HERO_SPECIALTIES.length);
-    }, 3400);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  const copyContactEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
 
   const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -52,230 +34,171 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
+  const copyContactEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  const nameParts = PERSONAL_INFO.name.split(' ');
+  const firstName = nameParts[0] || 'Tushar';
+  const lastName = nameParts[nameParts.length - 1] || 'Dewalkar';
+
   return (
-    <section className="relative z-10 pt-12 pb-20 md:pt-20 md:pb-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Editorial Hero */}
+    <section
+      id="hero"
+      className="relative z-10 min-h-[calc(100vh-4.5rem)] flex flex-col justify-between pt-8 pb-8 md:pt-14 md:pb-10"
+    >
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Signature Frosted Glass Hero Card */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.6, ease: EASE }}
+            onMouseMove={handleCardMove}
+            className="lg:col-span-7 luxury-glass-card luxury-spotlight rounded-3xl p-7 sm:p-10 space-y-5"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full luxury-recessed">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] text-[var(--accent-gold)] tracking-[0.14em] uppercase font-semibold">
-                  {PERSONAL_INFO.headlineTag}
-                </span>
-              </div>
+            <p className="text-base sm:text-lg font-medium text-[var(--text-secondary)]">
+              Hi, I&apos;m
+            </p>
 
-              {/* Rotating Specialty Pill with Accessible Pause Control */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full luxury-card text-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-emerald)]" />
-                <div className="min-w-[215px] overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={specialtyIdx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.25, ease: EASE }}
-                      className="block font-mono text-[11px] text-[var(--text-secondary)] truncate"
-                    >
-                      {HERO_SPECIALTIES[specialtyIdx]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? 'Play specialty ticker' : 'Pause specialty ticker'}
-                  title={paused ? 'Resume' : 'Pause'}
-                  className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--accent-gold)] transition-colors"
-                >
-                  {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
-                </button>
-              </div>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-[var(--text-primary)]">
+              {firstName}{' '}
+              <span className="text-[var(--accent-gold)]">{lastName}</span>
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-medium text-[var(--text-primary)]">
+              <span>Analyst Trainee @</span>
+              <span className="inline-flex items-center gap-2 font-semibold text-[#5b9eff]">
+                {/* Geometric Cognizant emblem */}
+                <svg viewBox="0 0 28 24" className="w-6 h-5 shrink-0" aria-hidden="true">
+                  <polygon points="8,2 20,2 14,12 2,12" fill="#38bdf8" opacity="0.9" />
+                  <polygon points="14,12 26,12 20,22 8,22" fill="#2563eb" opacity="0.95" />
+                </svg>
+                <span>Cognizant</span>
+              </span>
             </div>
 
-            <div className="space-y-3">
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.06]"
-              >
-                {PERSONAL_INFO.name}
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
-                className="text-lg sm:text-xl font-medium text-[var(--accent-royal)] leading-snug max-w-2xl"
-              >
-                {PERSONAL_INFO.tagline}
-              </motion.p>
+            <div className="font-mono text-xs sm:text-sm tracking-[0.2em] text-[var(--text-secondary)] uppercase pt-0.5">
+              Code &nbsp;&bull;&nbsp; Build &nbsp;&bull;&nbsp; Explore
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-              className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl"
-            >
-              {PERSONAL_INFO.bioSummary}{' '}
-              <span className="text-[var(--text-muted)]">{PERSONAL_INFO.mcaHighlight}</span>
-            </motion.p>
+            <div className="space-y-2 max-w-xl">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Turning ideas into impactful solutions, one line of code at a time.
+              </p>
+              <p className="font-mono text-xs text-[var(--text-muted)]">
+                Java · Spring Boot · TypeScript · Next.js 16 · PostgreSQL · Azure &amp; AWS Foundations
+              </p>
+            </div>
 
-            {/* Key Credentials Strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
-              className="flex flex-wrap gap-2.5 pt-1 font-mono text-xs"
-            >
-              <span className="px-3 py-1.5 rounded-lg luxury-chip flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--status-emerald)]" />
-                Analyst Trainee · Cognizant (ADM)
-              </span>
-              <span className="px-3 py-1.5 rounded-lg luxury-chip flex items-center gap-2">
-                <span className="text-[var(--accent-gold)]">◆</span>
-                Java · Spring Boot · Next.js · PostgreSQL
-              </span>
-              <span className="px-3 py-1.5 rounded-lg luxury-chip flex items-center gap-2">
-                <span className="text-[var(--accent-royal)]">◎</span>
-                {PERSONAL_INFO.location}
-              </span>
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.34, ease: EASE }}
-              className="flex flex-wrap items-center gap-3 pt-2"
-            >
+            {/* Action Pills matching reference layout */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('projects')}
                 id="hero-view-work-btn"
-                className="flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold luxury-btn-primary luxury-sheen group"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold luxury-btn-primary luxury-sheen group"
               >
-                <span>Explore Selected Work</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <span>View My Work</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
+
+              <a
+                href="/Tushar_Dewalkar_Resume_ATS_2026.pdf"
+                download="Tushar_Dewalkar_Resume_ATS_2026.pdf"
+                id="hero-download-resume-btn"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold luxury-btn-ghost"
+              >
+                <span>Download Resume</span>
+                <Download className="w-4 h-4 text-[var(--accent-gold)]" />
+              </a>
 
               <button
                 type="button"
                 onClick={onOpenResume}
-                id="hero-download-resume-btn"
-                className="flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold luxury-btn-ghost"
+                id="hero-preview-resume-btn"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors"
+                title="Preview formatted CV"
               >
-                <Download className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-                <span>View Resume</span>
+                <FileText className="w-3.5 h-3.5" />
+                <span>Preview CV</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => onNavigate('contact')}
-                id="hero-connect-btn"
-                className="flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold luxury-btn-ghost"
+                onClick={copyContactEmail}
+                className="inline-flex items-center gap-1.5 px-3 py-3 rounded-full text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent-gold)] transition-colors"
+                title="Copy email address"
               >
-                <Mail className="w-3.5 h-3.5 text-[var(--accent-royal)]" />
-                <span>Get in Touch</span>
+                {copiedEmail ? (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--status-emerald)]" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copiedEmail ? 'Copied!' : 'Email'}</span>
               </button>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Sovereign Profile Specification Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
-            whileHover={{ y: -4 }}
-            className="lg:col-span-5 crest-float"
-          >
-            <div
-              onMouseMove={handleCardMove}
-              className="luxury-card luxury-spotlight rounded-2xl p-6 space-y-4"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-gold)]" />
-                  <span className="font-mono text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider">
-                    ENGINEER_PROFILE.JSON
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={onOpenTerminal}
-                  className="flex items-center gap-1 text-[11px] font-mono text-[var(--accent-gold)] hover:underline"
-                >
-                  <Terminal className="w-3 h-3" />
-                  <span>tsd-cli</span>
-                </button>
-              </div>
-
-              <div className="luxury-code-panel p-4 rounded-xl font-mono text-xs leading-relaxed">
-                <div className="flex items-center justify-between text-slate-400 pb-2 mb-2.5 border-b border-slate-800 text-[10px]">
-                  <span>// Verified Career Snapshot</span>
-                  <span className="text-emerald-400">2026 ACTIVE</span>
-                </div>
-                <div className="space-y-1 text-slate-200">
-                  <p>
-                    <span className="text-[#e2be67]">"engineer"</span>:{' '}
-                    <span className="text-sky-300">"{PERSONAL_INFO.name}"</span>,
-                  </p>
-                  <p>
-                    <span className="text-[#e2be67]">"currentRole"</span>:{' '}
-                    <span className="text-sky-300">"Analyst Trainee · Cognizant"</span>,
-                  </p>
-                  <p>
-                    <span className="text-[#e2be67]">"education"</span>:{' '}
-                    <span className="text-sky-300">"MCA ’26 (MIT Aurangabad)"</span>,
-                  </p>
-                  <p>
-                    <span className="text-[#e2be67]">"flagshipBuild"</span>:{' '}
-                    <span className="text-emerald-300">"Faceless Shorts Studio"</span>,
-                  </p>
-                  <p>
-                    <span className="text-[#e2be67]">"coreStack"</span>: [
-                  </p>
-                  <p className="pl-4 text-amber-200">
-                    "Java", "Spring Boot", "TypeScript", "Next.js", "PostgreSQL"
-                  </p>
-                  <p>],</p>
-                  <p>
-                    <span className="text-[#e2be67]">"cloudFocus"</span>:{' '}
-                    <span className="text-sky-300">"Azure & AWS (Foundations)"</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
-                <div className="text-[var(--text-muted)] flex items-center gap-1.5">
-                  <Server className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-                  <span>Pune, India</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={copyContactEmail}
-                  className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors"
-                  title="Copy email address"
-                >
-                  {copiedEmail ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--status-emerald)]" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                  <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
-                </button>
-              </div>
             </div>
           </motion.div>
+
+          {/* Right Floating Career Highlights Card (anchored neatly above/beside dragon curve) */}
+          <div className="lg:col-span-5 flex lg:justify-end">
+            <motion.div
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+              onMouseMove={handleCardMove}
+              className="w-full max-w-[270px] luxury-glass-card luxury-spotlight rounded-2xl p-5 sm:p-6 space-y-5 crest-float"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl luxury-recessed text-[var(--accent-gold)] shrink-0">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">1+</div>
+                  <div className="text-xs text-[var(--text-secondary)]">Year Experience</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 pt-4 border-t border-[var(--border-subtle)]">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl luxury-recessed text-[var(--accent-gold)] shrink-0">
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">5+</div>
+                  <div className="text-xs text-[var(--text-secondary)]">Live Projects</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 pt-4 border-t border-[var(--border-subtle)]">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl luxury-recessed text-[var(--accent-gold)] shrink-0">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-[var(--text-primary)] leading-tight">MCA</div>
+                  <div className="text-xs text-[var(--text-secondary)]">8.8 CGPA Completed</div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Center Scroll Cue */}
+      <div className="flex justify-center pt-6">
+        <button
+          type="button"
+          onClick={() => onNavigate('about')}
+          aria-label="Scroll down to About section"
+          className="group flex flex-col items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors"
+        >
+          <span className="flex items-start justify-center w-6 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] backdrop-blur-md p-1.5">
+            <span className="w-1 h-2 rounded-full bg-[var(--accent-gold)] animate-bounce" />
+          </span>
+          <span className="text-[11px] font-medium tracking-wide">Scroll Down</span>
+          <ChevronDown className="w-3.5 h-3.5 opacity-70 group-hover:translate-y-0.5 transition-transform" />
+        </button>
       </div>
     </section>
   );

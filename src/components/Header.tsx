@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ActiveSection } from '../types';
-import { PERSONAL_INFO } from '../data/portfolioData';
 import { toggleTheme } from '../lib/theme';
-import { Terminal, FileText, Menu, X, Sun, Moon } from 'lucide-react';
+import { ArrowRight, Menu, X, Sun, Moon, Terminal } from 'lucide-react';
 
 interface HeaderProps {
   activeSection: ActiveSection;
@@ -14,7 +13,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeSection,
   onNavigate,
-  onOpenResume,
   onOpenTerminal,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,17 +20,17 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems: { id: ActiveSection; label: string; number: string }[] = [
-    { id: 'about', label: 'About', number: '01' },
-    { id: 'skills', label: 'Skills', number: '02' },
-    { id: 'experience', label: 'Experience', number: '03' },
-    { id: 'projects', label: 'Projects', number: '04' },
-    { id: 'certifications', label: 'Credentials', number: '05' },
-    { id: 'contact', label: 'Contact', number: '06' },
+  const navItems: { id: ActiveSection; label: string }[] = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'contact', label: 'Contact' },
   ];
 
   const handleItemClick = (id: ActiveSection) => {
@@ -43,35 +41,38 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-shadow duration-200 luxury-header ${
-        scrolled ? 'shadow-md' : ''
+        scrolled ? 'shadow-lg' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Royal Crest Brand */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Imperial Monogram Emblem */}
         <button
           type="button"
           onClick={() => handleItemClick('home')}
-          className="flex items-center gap-3 cursor-pointer group text-left"
+          className="flex items-center gap-2.5 cursor-pointer group text-left shrink-0"
           id="nav-brand-logo"
         >
-          <div className="flex items-center justify-center w-9 h-9 rounded-lg luxury-card group-hover:border-[var(--accent-gold)]">
-            <span className="font-display text-base font-bold text-[var(--accent-gold)] tracking-tight">
-              {PERSONAL_INFO.shortName}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs tracking-[0.18em] text-[var(--text-primary)] font-semibold uppercase">
-              {PERSONAL_INFO.brandName}
-            </span>
-            <span
-              className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--status-emerald)]"
-              aria-hidden="true"
+          <svg
+            viewBox="0 0 36 28"
+            className="w-8 h-7 text-[var(--accent-gold)] transition-transform group-hover:scale-105"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 5H17M9.5 5V24M18 5H24.5C30.2 5 34 9.2 34 14.5C34 19.8 30.2 24 24.5 24H18V5Z"
+              stroke="currentColor"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          </div>
+          </svg>
+          <span className="font-display text-sm sm:text-base font-semibold tracking-tight text-[var(--text-primary)]">
+            Tushar Dewalkar
+          </span>
         </button>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        {/* Center Navigation matching clean executive rhythm */}
+        <nav className="hidden md:flex items-center gap-6" aria-label="Primary navigation">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -80,65 +81,66 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => handleItemClick(item.id)}
                 id={`nav-link-${item.id}`}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors flex items-center gap-1.5 ${
+                className={`relative py-1.5 text-xs sm:text-[13px] font-medium tracking-wide transition-colors ${
                   isActive
-                    ? 'bg-[var(--accent-gold-soft)] text-[var(--accent-gold)] border border-[var(--accent-gold)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)]'
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">{item.number}</span>
                 <span>{item.label}</span>
+                {isActive ? (
+                  <span
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent-gold)]"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </button>
             );
           })}
         </nav>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2">
-          {/* Light / Dark Luxury Switch */}
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             id="theme-toggle-btn"
             onClick={() => toggleTheme()}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium luxury-btn-ghost"
-            title="Switch Light / Dark theme"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium luxury-btn-ghost"
+            title="Switch Obsidian / Ivory theme"
           >
             <span className="theme-icon-to-dark items-center gap-1.5">
               <Moon className="w-3.5 h-3.5 text-[var(--accent-royal)]" aria-hidden="true" />
-              <span className="hidden sm:inline">Obsidian</span>
+              <span className="hidden lg:inline">Obsidian</span>
               <span className="sr-only">Switch to dark theme</span>
             </span>
             <span className="theme-icon-to-light items-center gap-1.5">
               <Sun className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-              <span className="hidden sm:inline">Ivory</span>
+              <span className="hidden lg:inline">Ivory</span>
               <span className="sr-only">Switch to light theme</span>
             </span>
           </button>
 
-          {/* Interactive Shell */}
           <button
             type="button"
             onClick={onOpenTerminal}
             id="nav-terminal-btn"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono luxury-btn-ghost"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-mono luxury-btn-ghost"
             title="Open Interactive CLI"
           >
             <Terminal className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-            <span className="hidden sm:inline">CLI</span>
+            <span>CLI</span>
           </button>
 
-          {/* Resume CTA */}
           <button
             type="button"
-            onClick={onOpenResume}
-            id="nav-resume-btn"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold luxury-btn-primary"
+            onClick={() => handleItemClick('contact')}
+            id="nav-lets-talk-btn"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold luxury-btn-ghost border-[var(--border-strong)] hover:border-[var(--accent-gold)]"
           >
-            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Resume</span>
+            <span>Let&apos;s Talk</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
           </button>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -169,7 +171,6 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-[var(--text-muted)]">{item.number}</span>
               </button>
             );
           })}
